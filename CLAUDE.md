@@ -1,12 +1,7 @@
-# CLAUDE.MD -- Academic Project Development with Claude Code
+# CLAUDE.MD -- GGPPA Distributional & Environmental Analysis
 
-<!-- HOW TO USE: Replace [BRACKETED PLACEHOLDERS] with your project info.
-     Customize Beamer environments and CSS classes for your theme.
-     Keep this file under ~150 lines — Claude loads it every session.
-     See the guide at docs/workflow-guide.html for full documentation. -->
-
-**Project:** [YOUR PROJECT NAME]
-**Institution:** [YOUR INSTITUTION]
+**Project:** GGPPA Distributional & Environmental Analysis
+**Institution:** University College London (UCL)
 **Branch:** main
 
 ---
@@ -18,26 +13,29 @@
 - **Single source of truth** -- Beamer `.tex` is authoritative; Quarto `.qmd` derives from it
 - **Quality gates** -- nothing ships below 80/100
 - **[LEARN] tags** -- when corrected, save `[LEARN:category] wrong → right` to MEMORY.md
+- **Python-first** -- quantitative analysis uses Python (not R); `/review-r` not primary
 
 ---
 
 ## Folder Structure
 
 ```
-[YOUR-PROJECT]/
-├── CLAUDE.MD                    # This file
+econ_claude/
+├── CLAUDE.md                    # This file
 ├── .claude/                     # Rules, skills, agents, hooks
 ├── Bibliography_base.bib        # Centralized bibliography
-├── Figures/                     # Figures and images
+├── Figures/                     # Figures and images for slides
 ├── Preambles/header.tex         # LaTeX headers
-├── Slides/                      # Beamer .tex files
-├── Quarto/                      # RevealJS .qmd files + theme
+├── Slides/                      # Beamer .tex files (not yet started)
+├── Quarto/                      # RevealJS .qmd files + theme (not yet started)
 ├── docs/                        # GitHub Pages (auto-generated)
-├── scripts/                     # Utility scripts + R code
+├── scripts/                     # Utility scripts
 ├── quality_reports/             # Plans, session logs, merge reports
 ├── explorations/                # Research sandbox (see rules)
 ├── templates/                   # Session log, quality report templates
-└── master_supporting_docs/      # Papers and existing slides
+├── master_supporting_docs/      # Papers and existing slides
+└── Quantitative/                # Python analysis (separate git repo, do NOT commit from here)
+    └── Analysis/v4/             # Current model: compute_ggppa_progressivity_v4.py
 ```
 
 ---
@@ -50,6 +48,12 @@ cd Slides && TEXINPUTS=../Preambles:$TEXINPUTS xelatex -interaction=nonstopmode 
 BIBINPUTS=..:$BIBINPUTS bibtex file
 TEXINPUTS=../Preambles:$TEXINPUTS xelatex -interaction=nonstopmode file.tex
 TEXINPUTS=../Preambles:$TEXINPUTS xelatex -interaction=nonstopmode file.tex
+
+# Python analysis (run from Quantitative/Analysis/v4/)
+cd Quantitative/Analysis/v4 && python compute_ggppa_progressivity_v4.py
+
+# Compile existing incidence report
+cd Quantitative/Analysis/Report && pdflatex ggppa_progressivity_report.tex
 
 # Deploy Quarto to GitHub Pages
 ./scripts/sync_to_docs.sh LectureN
@@ -80,7 +84,7 @@ python scripts/quality_score.py Quarto/file.qmd
 | `/proofread [file]` | Grammar/typo/overflow review |
 | `/visual-audit [file]` | Slide layout audit |
 | `/pedagogy-review [file]` | Narrative, notation, pacing review |
-| `/review-r [file]` | R code quality review |
+| `/review-r [file]` | R code quality review (supplementary use) |
 | `/qa-quarto [LectureN]` | Adversarial Quarto vs Beamer QA |
 | `/slide-excellence [file]` | Combined multi-agent review |
 | `/translate-to-quarto [file]` | Beamer → Quarto translation |
@@ -92,45 +96,43 @@ python scripts/quality_score.py Quarto/file.qmd
 | `/research-ideation [topic]` | Research questions + strategies |
 | `/interview-me [topic]` | Interactive research interview |
 | `/review-paper [file]` | Manuscript review |
-| `/data-analysis [dataset]` | End-to-end R analysis |
+| `/data-analysis [dataset]` | End-to-end analysis workflow |
 | `/learn [skill-name]` | Extract discovery into persistent skill |
 | `/context-status` | Show session health + context usage |
 | `/deep-audit` | Repository-wide consistency audit |
 
 ---
 
-<!-- CUSTOMIZE: Replace the example entries below with your own
-     Beamer environments and Quarto CSS classes. These are examples
-     from the original project — delete them and add yours. -->
-
 ## Beamer Custom Environments
+
+*To be filled when first slides are created.*
 
 | Environment       | Effect        | Use Case       |
 |-------------------|---------------|----------------|
-| `[your-env]`      | [Description] | [When to use]  |
+| `keybox`          | TBD           | Key policy findings |
+| `definitionbox`   | TBD           | Formal definitions (ETR, Kakwani, etc.) |
 
-<!-- Example entries (delete and replace with yours):
-| `keybox` | Gold background box | Key points |
-| `highlightbox` | Gold left-accent box | Highlights |
-| `definitionbox[Title]` | Blue-bordered titled box | Formal definitions |
--->
+---
 
 ## Quarto CSS Classes
 
+*To be filled when Quarto slides are created.*
+
 | Class              | Effect        | Use Case       |
 |--------------------|---------------|----------------|
-| `[.your-class]`    | [Description] | [When to use]  |
-
-<!-- Example entries (delete and replace with yours):
-| `.smaller` | 85% font | Dense content slides |
-| `.positive` | Green bold | Good annotations |
--->
+| `.smaller`         | TBD           | Dense content / equation slides |
+| `.highlight`       | TBD           | Policy punchlines |
 
 ---
 
 ## Current Project State
 
-| Lecture | Beamer | Quarto | Key Content |
-|---------|--------|--------|-------------|
-| 1: [Topic] | `Lecture01_Topic.tex` | `Lecture1_Topic.qmd` | [Brief description] |
-| 2: [Topic] | `Lecture02_Topic.tex` | -- | [Brief description] |
+| Output | File | Status | Key Content |
+|--------|------|--------|-------------|
+| Incidence report | `Quantitative/Analysis/Report/ggppa_progressivity_report.tex` | Complete | ETR, Kakwani, CCR adequacy, 2019–2025 |
+| Python model v4 | `Quantitative/Analysis/v4/compute_ggppa_progressivity_v4.py` | Complete | Household incidence, ON/MB/SK/AB |
+| Pollution reduction | `Pollution Reduction/` | Complete | DiD transport emissions, β=-0.0093, Stata replication |
+| ECON0053 Overview | `Slides/ECON0053_GGPPA_Overview.tex` | Complete | 8-slide comprehensive deck |
+| Speech | `Slides/ECON0053_GGPPA_Speech.tex` | Complete | 10-minute presentation script |
+| Lecture 1 | `Slides/Lecture1_GGPPA_Incidence.tex` | Complete | Detailed incidence analysis (24 slides) |
+| Quarto | `Quarto/` | Not started | -- |

@@ -1,0 +1,28 @@
+Empirical summary for GGPPA analysis
+==================================================
+Preferred specification: ln(transport emissions) on annual average federal gasoline charge, province FE, year FE, province-specific linear trends, sample 2005-2023.
+beta = -0.009279, se = 0.004648, p = 0.0459
+Approximate effect per +1 cent/L = -0.92%
+Approximate effect at the 2023 full-year backstop rate (13.495 cents/L): -11.77% (95% CI -21.98% to -0.23%).
+
+Event-study (transport_total):
+        outcome  term event_time_label      beta       se        p    ci_low  ci_high
+transport_total ev_m4            <= -4  0.053919 0.044718 0.227909 -0.033728 0.141566
+transport_total ev_m3               -3  0.019427 0.031302 0.534833 -0.041924 0.080779
+transport_total ev_m2               -2 -0.003119 0.014616 0.830996 -0.031766 0.025527
+transport_total  ev_0                0 -0.008242 0.018951 0.663612 -0.045386 0.028901
+transport_total  ev_1                1 -0.012579 0.034468 0.715141 -0.080136 0.054977
+transport_total  ev_2                2 -0.040341 0.041906 0.335716 -0.122477 0.041794
+transport_total ev_p3             >= 3 -0.067942 0.056555 0.229618 -0.178790 0.042906
+
+Event-study (residential placebo):
+    outcome  term event_time_label      beta       se        p    ci_low  ci_high
+residential ev_m4            <= -4 -0.006655 0.111787 0.952528 -0.225757 0.212447
+residential ev_m3               -3  0.045321 0.070878 0.522547 -0.093599 0.184241
+residential ev_m2               -2  0.002636 0.027659 0.924081 -0.051576 0.056847
+residential  ev_0                0  0.003872 0.038754 0.920420 -0.072086 0.079830
+residential  ev_1                1  0.114478 0.084340 0.174674 -0.050829 0.279785
+residential  ev_2                2  0.132648 0.134933 0.325576 -0.131821 0.397116
+residential ev_p3             >= 3  0.178079 0.169774 0.294215 -0.154677 0.510836
+
+National gross gasoline sales in 2024: 43.778 billion litres.

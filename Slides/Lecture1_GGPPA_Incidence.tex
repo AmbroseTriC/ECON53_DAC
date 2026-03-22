@@ -1,0 +1,905 @@
+% ============================================================
+%  GGPPA Distributional & Environmental Analysis
+%  Lecture 1: Incidence of Canada's Federal Fuel Charge
+%  and the Canada Carbon Rebate, 2019-2025
+%
+%  Author : Ambrose W
+%  Institution : University College London (UCL)
+%  Compiler : XeLaTeX (3 passes + bibtex)
+%  TEXINPUTS=../Preambles:$TEXINPUTS
+% ============================================================
+
+\documentclass[aspectratio=169, 10pt]{beamer}
+
+% -------- Core packages --------
+\usepackage{fontspec}
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{array}
+\usepackage{hyperref}
+\usepackage{caption}
+\usepackage{natbib}
+
+% -------- Theme --------
+\usetheme{metropolis}
+\setbeamertemplate{frame numbering}[fraction]
+
+% -------- Global spacing reduction for content-heavy slides --------
+\setlength{\parskip}{2pt}
+\setbeamersize{text margin left=0.5em, text margin right=0.5em}
+
+% -------- Colour palette --------
+\definecolor{ucl-purple}{RGB}{82, 26, 128}
+\definecolor{ucl-blue}{RGB}{0, 91, 150}
+\definecolor{ucl-green}{RGB}{0, 155, 119}
+\definecolor{ucl-red}{RGB}{200, 30, 50}
+\definecolor{ucl-grey}{RGB}{100, 100, 100}
+\definecolor{ucl-light}{RGB}{240, 237, 245}
+
+\setbeamercolor{frametitle}{bg=ucl-purple, fg=white}
+\setbeamercolor{progress bar}{fg=ucl-green}
+\setbeamercolor{alerted text}{fg=ucl-red}
+\setbeamercolor{block title}{bg=ucl-blue!20, fg=ucl-blue!80!black}
+\setbeamercolor{block body}{bg=ucl-blue!5}
+
+% -------- Custom environments --------
+\newenvironment{keybox}[1]{%
+  \setbeamercolor{block title}{bg=ucl-purple!20, fg=ucl-purple!80!black}%
+  \setbeamercolor{block body}{bg=ucl-purple!5}%
+  \begin{block}{#1}}{%
+  \end{block}}
+
+\newenvironment{definitionbox}[1]{%
+  \setbeamercolor{block title}{bg=ucl-blue!20, fg=ucl-blue!80!black}%
+  \setbeamercolor{block body}{bg=ucl-blue!5}%
+  \begin{block}{#1}}{%
+  \end{block}}
+
+% -------- Notation shorthands --------
+\newcommand{\ETR}{\mathrm{ETR}}
+\newcommand{\Kak}{\mathcal{K}}
+\newcommand{\prov}{p}
+\newcommand{\quint}{q}
+\newcommand{\yr}{t}
+
+% -------- Bibliography --------
+\bibliographystyle{apalike}
+
+% ============================================================
+\title[GGPPA Incidence]
+  {Incidence of Canada's Federal Fuel Charge\\
+   and the Canada Carbon Rebate}
+\subtitle{Lecture 1: Distributional \& Environmental Analysis}
+\author{Ambrose W}
+\institute{University College London (UCL)}
+\date{2025--26 Academic Year}
+
+% ============================================================
+\begin{document}
+
+% -------- Title slide --------
+\begin{frame}[shrink=5]
+  \titlepage
+\end{frame}
+
+% -------- Outline --------
+\begin{frame}{Road Map}
+  \tableofcontents[hideallsubsections]
+\end{frame}
+
+% ============================================================
+\section{Policy Background}
+% ============================================================
+
+\begin{frame}{Why Does Carbon Pricing Spark Distributional Debate?}
+  \begin{columns}[T]
+    \column{0.55\textwidth}
+      \textbf{The efficiency case is standard:}
+      \begin{itemize}
+        \item Pigouvian correction for the climate externality
+        \item Price signals reduce emissions at least cost
+        \item Revenue can fund further policy goals
+      \end{itemize}
+      \bigskip
+      \textbf{The distributional concern is less settled:}
+      \begin{itemize}
+        \item Lower-income households spend a larger \emph{share} of budget on energy
+        \item A flat per-unit tax may be regressive in burden
+        \item Rebate design can offset or reverse regressivity
+      \end{itemize}
+    \column{0.42\textwidth}
+      \begin{keybox}{The Central Question}
+        Does Canada's carbon pricing system --- fuel charge plus CCR rebate --- impose a heavier burden, as a share of household expenditure, on lower-income Canadians?
+      \end{keybox}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[shrink=5]{Canada's Federal Carbon Pricing Architecture}
+  \begin{columns}[T]
+    \column{0.48\textwidth}
+      \textbf{Part I -- Consumer Fuel Charge (GGPPA)}
+      \begin{itemize}
+        \item Statutory rate on fossil fuels: gasoline, heating oil, natural gas
+        \item Applies in backstop provinces: ON, MB, SK, AB
+        \item Rate escalates \$10/tonne/year ($2019$--$2022$), then \$15/tonne/year from 2023
+        \item \alert{Wind-down announced: rates set to zero April 2025}
+      \end{itemize}
+      \bigskip
+      \textbf{Part II -- OBPS (Out of Scope Here)}
+      \begin{itemize}
+        \item Applies to large industrial emitters
+        \item Different incidence channel; not modelled here
+      \end{itemize}
+    \column{0.48\textwidth}
+      \textbf{Canada Carbon Rebate (CCR / CAI)}
+      \begin{itemize}
+        \item Flat lump-sum quarterly payment per family type
+        \item Delivered through CRA / personal income tax
+        \item Same amount regardless of income quintile within province
+        \item Rural supplement: +10\% (2019--2023), +20\% (2024)
+        \item Rebates also set to zero in 2025 (wind-down)
+      \end{itemize}
+      \begin{keybox}{Key Asymmetry}
+        The fuel charge is proportional to consumption. The rebate is a lump sum. This asymmetry drives progressivity.
+      \end{keybox}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Carbon Price Schedule in Backstop Provinces, 2019--2025}
+  \begin{columns}[T]
+    \column{0.55\textwidth}
+      % TikZ: carbon price ramp
+      \begin{tikzpicture}[scale=0.85]
+        \begin{axis}[
+          xlabel={Year},
+          ylabel={\$/tonne CO$_2$e},
+          xmin=2018.5, xmax=2025.5,
+          ymin=0, ymax=95,
+          xtick={2019,2020,2021,2022,2023,2024,2025},
+          xticklabel style={rotate=45, anchor=east, font=\small},
+          ytick={0,20,30,40,50,65,80,0},
+          grid=both,
+          grid style={line width=0.3pt, draw=gray!30},
+          width=7.5cm, height=5cm,
+          tick label style={font=\small},
+          label style={font=\small}
+        ]
+          \addplot[
+            color=ucl-purple,
+            thick,
+            mark=*,
+            mark size=2pt
+          ] coordinates {
+            (2019,20) (2020,30) (2021,40) (2022,50) (2023,65) (2024,80) (2025,0)
+          };
+          \addplot[
+            color=ucl-grey,
+            dashed,
+            domain=2018.5:2025.5
+          ] {0};
+        \end{axis}
+      \end{tikzpicture}
+    \column{0.42\textwidth}
+      \begin{definitionbox}{Rate Schedule}
+        \small
+        \begin{tabular}{cc}
+          \toprule
+          Year & \$/tonne \\
+          \midrule
+          2019 & 20 \\
+          2020 & 30 \\
+          2021 & 40 \\
+          2022 & 50 \\
+          2023 & 65 \\
+          2024 & 80 \\
+          2025 & 0 (wind-down) \\
+          \bottomrule
+        \end{tabular}
+      \end{definitionbox}
+      \smallskip
+      \small Gasoline rate 2024: \$0.1761/L\\
+      Nat.\ gas rate 2024: \$0.1525/m$^3$\\
+      (equiv. \$4.095/GJ)
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Scope and Provinces}
+  \begin{columns}[T]
+    \column{0.48\textwidth}
+      \textbf{Provinces covered:}
+      \begin{itemize}
+        \item Ontario (ON)
+        \item Manitoba (MB)
+        \item Saskatchewan (SK)
+        \item Alberta (AB)
+      \end{itemize}
+      \medskip
+      \textbf{Years:} 2019--2025
+      \medskip
+      \textbf{Unit of analysis:} Household income quintile $\times$ province $\times$ year
+      \medskip
+      \textbf{Out of scope:} QC, BC (own systems); Part II OBPS; economy-wide CGE effects
+    \column{0.48\textwidth}
+      \begin{keybox}{Why These Four Provinces?}
+        These are the four \emph{backstop} provinces --- jurisdictions that did not meet the federal carbon pricing benchmark and so had the federal fuel charge applied automatically under the GGPPA.
+      \end{keybox}
+      \smallskip
+      \begin{block}{Socratic Question 1}
+        Why might the distributional impact differ \emph{across} these four provinces, even under the same federal carbon price?
+      \end{block}
+  \end{columns}
+\end{frame}
+
+% ============================================================
+\section{Data and Methodology}
+% ============================================================
+
+\begin{frame}[shrink=5]{Data Sources: Three Statistics Canada Tables}
+  \begin{columns}[T]
+    \column{0.48\textwidth}
+      \textbf{1. Household Spending (SHS)}\\
+      Table 11-10-0223-01
+      \begin{itemize}
+        \item Average annual expenditure by province $\times$ quintile
+        \item Observed: 2019, 2021, 2023 only
+        \item Linearly interpolated for 2020, 2022
+        \item Held at 2023 level for 2024--2025
+      \end{itemize}
+      \medskip
+      \textbf{2. Retail Energy Prices}\\
+      Table 18-10-0001-01
+      \begin{itemize}
+        \item Annual average gasoline price (\$/L)
+        \item Annual average heating oil price (\$/L)
+      \end{itemize}
+    \column{0.48\textwidth}
+      \textbf{3. Household Counts (Weights)}\\
+      Table 36-10-0101-01
+      \begin{itemize}
+        \item Number of households by province $\times$ quintile
+        \item Used as $w_{\prov\quint\yr}$ in weighted averages
+      \end{itemize}
+      \medskip
+      \textbf{Statutory sources:}
+      \begin{itemize}
+        \item CRA: Fuel charge rates (all years)
+        \item Dept.\ of Finance: CCR/CAI schedules (annual backgrounders)
+        \item StatCan 25-10-0060-01: GJ/dollar natural gas conversion
+      \end{itemize}
+      \begin{block}{Key Limitation}
+        Expenditure data are observed only three years; interpolation and extrapolation introduce uncertainty in later years.
+      \end{block}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{From Expenditure to Fuel Quantity}
+  \textbf{Step 1: Impute quantities from spending}
+  \begin{columns}[T]
+    \column{0.48\textwidth}
+      \textbf{Gasoline and heating oil} (direct price deflation):
+      \begin{align*}
+        \widehat{Q}^{\text{gas}}_{\prov\quint\yr} &= \frac{E^{\text{gas}}_{\prov\quint\yr}}{P^{\text{gas}}_{\prov\yr}}
+          \quad (\text{litres}) \\[4pt]
+        \widehat{Q}^{\text{oil}}_{\prov\quint\yr} &= \frac{E^{\text{oil}}_{\prov\quint\yr}}{P^{\text{oil}}_{\prov\yr}}
+          \quad (\text{litres})
+      \end{align*}
+    \column{0.48\textwidth}
+      \textbf{Natural gas} (reduced-form conversion):
+      \begin{align*}
+        \widehat{Q}^{\text{ng}}_{\prov\quint\yr} &= \phi_\prov \cdot E^{\text{ng}}_{\prov\quint\yr}
+          \quad (\text{GJ})
+      \end{align*}
+      Province-specific $\phi_\prov$ (GJ/\$):
+      \begin{center}
+        \small
+        \begin{tabular}{lc}
+          \toprule
+          Province & $\phi_\prov$ \\
+          \midrule
+          ON & 0.0720 \\
+          MB & 0.1386 \\
+          SK & 0.0878 \\
+          AB & 0.0858 \\
+          \bottomrule
+        \end{tabular}
+      \end{center}
+  \end{columns}
+  \medskip
+  \small \textit{Natural gas rate converted: $r^{\text{ng,GJ}} = r^{\text{ng,m}^3} \times 26.853$ (constant $\kappa^{m^3/\text{GJ}}$).}
+\end{frame}
+
+\begin{frame}{Direct Fuel Charge Incidence}
+  \textbf{Step 2: Apply statutory rates to imputed quantities}
+
+  \begin{columns}[T]
+    \column{0.55\textwidth}
+      \begin{align*}
+        T^{\text{gas}}_{\prov\quint\yr} &= \widehat{Q}^{\text{gas}}_{\prov\quint\yr} \cdot r^{\text{gas}}_{\prov\yr} \\
+        T^{\text{oil}}_{\prov\quint\yr} &= \widehat{Q}^{\text{oil}}_{\prov\quint\yr} \cdot r^{\text{oil}}_{\prov\yr} \\
+        T^{\text{ng}}_{\prov\quint\yr}  &= \widehat{Q}^{\text{ng}}_{\prov\quint\yr}  \cdot r^{\text{ng,GJ}}_{\prov\yr} \\[6pt]
+        T^{\text{dir}}_{\prov\quint\yr} &= T^{\text{gas}} + T^{\text{oil}} + T^{\text{ng}}
+      \end{align*}
+    \column{0.42\textwidth}
+      \begin{keybox}{Why Three Fuel Components?}
+        Lower-income households rely relatively more on \emph{gasoline} (commuting older vehicles) than natural gas, while higher-income households may have larger homes. The component breakdown reveals which fuel drives incidence.
+      \end{keybox}
+  \end{columns}
+  \medskip
+  \begin{block}{Socratic Question 2}
+    Gasoline and heating oil quantities are imputed from spending divided by retail price. What would happen to imputed quantity if we use a \emph{national} average retail price instead of a province-specific one?
+  \end{block}
+\end{frame}
+
+\begin{frame}{Indirect Effects: The Calibrated Wedge}
+  \textbf{Step 3: Add indirect cost channel via multiplicative wedge $\kappa_{\prov\yr}$}
+
+  \begin{columns}[T]
+    \column{0.55\textwidth}
+      Carbon costs embedded in \emph{non-energy goods and services} are passed through to consumers. We represent this via:
+      \begin{align*}
+        T^{\text{gross}}_{\prov\quint\yr} &= T^{\text{dir}}_{\prov\quint\yr} \cdot (1 + \kappa_{\prov\yr}) \\
+        T^{\text{ind}}_{\prov\quint\yr}   &= T^{\text{gross}} - T^{\text{dir}}
+      \end{align*}
+      \textbf{Calibration:} $\kappa_{\prov\yr}$ anchored to Department of Finance cost-impact estimates in \textbf{2021, 2022, and 2024}. Non-anchor years use an OLS extrapolation in carbon-price space: $\kappa_{\prov\yr} = \alpha_\prov + \beta_\prov P_\yr$.
+    \column{0.42\textwidth}
+      \begin{definitionbox}{Calibration Crosswalk (2024)}
+        \small
+        \begin{tabular}{lrr}
+          \toprule
+          Province & Direct avg & Gross avg \\
+          \midrule
+          AB & \$947 & \$1,056 \\
+          MB & \$644 & \$828 \\
+          ON & \$567 & \$869 \\
+          SK & \$796 & \$1,156 \\
+          \bottomrule
+        \end{tabular}
+        \smallskip
+
+        \textit{Gross = Finance anchor; model matches exactly at anchor years.}
+      \end{definitionbox}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[shrink=5]{Net Incidence: Gross Charge Minus CCR Rebate}
+  \textbf{Step 4: Subtract the Canada Carbon Rebate by household type}
+
+  \begin{columns}[T]
+    \column{0.55\textwidth}
+      \begin{align*}
+        T^{\text{net,type}}_{\prov\quint\yr} &= T^{\text{gross}}_{\prov\quint\yr} - R^{\text{type}}_{\prov\yr}
+      \end{align*}
+      Household types: single adult, couple, \textbf{family of four} (benchmark)
+      \medskip
+
+      Rural supplement:
+      \begin{align*}
+        R^{\text{type,rural}}_{\prov\yr} &= R^{\text{type}}_{\prov\yr} \cdot (1 + \tau_\yr)
+      \end{align*}
+      with $\tau_\yr = 10\%$ (2019--2023) and $20\%$ (2024).
+    \column{0.42\textwidth}
+      \begin{keybox}{CCR is a Lump Sum}
+        Since $R^{\text{type}}_{\prov\yr}$ does not vary with income within a province, a higher-income household gets the \emph{same} rebate as a lower-income household. This mechanically makes the net burden more progressive than the gross.
+      \end{keybox}
+      \smallskip
+      \begin{alertblock}{2025 Convention}
+        Fuel charge rates and rebates both set to zero in 2025 (policy wind-down). Net and gross costs are both zero.
+      \end{alertblock}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Effective Tax Rates and the Kakwani Index}
+  \textbf{Step 5: Summarize distributional burden}
+
+  \begin{columns}[T]
+    \column{0.55\textwidth}
+      \textbf{Effective Tax Rate (ETR):}
+      \begin{align*}
+        \ETR(X)_{\prov\quint\yr} &= \frac{X_{\prov\quint\yr}}{E^{\text{tot}}_{\prov\quint\yr}}
+      \end{align*}
+      for $X \in \{T^{\text{dir}}, T^{\text{gross}}, T^{\text{net,type}}\}$.
+      \medskip
+
+      \textbf{Kakwani Index:}
+      \begin{align*}
+        \Kak &= C(X) - G(E^{\text{tot}})
+      \end{align*}
+      where $C(X)$ = concentration curve of tax/benefit, $G(E^{\text{tot}})$ = Lorenz curve of expenditure.
+    \column{0.42\textwidth}
+      \begin{definitionbox}{Interpreting Kakwani}
+        \begin{itemize}
+          \item $\Kak < 0$: \textbf{Regressive} -- tax concentrated in lower-income households relative to expenditure
+          \item $\Kak = 0$: Proportional
+          \item $\Kak > 0$: \textbf{Progressive} -- tax concentrated in higher-income households
+        \end{itemize}
+      \end{definitionbox}
+      \smallskip
+      \small Ranking variable: total household expenditure (not income, since SHS quintiles are income-based but incidence is on spending).
+  \end{columns}
+\end{frame}
+
+% ---- Transition slide ----
+\begin{frame}[standout]
+  \Large \textbf{Act III: Results}\\[10pt]
+  \normalsize How large are gross fuel charge burdens, and how do they vary across the income distribution?
+\end{frame}
+
+% ============================================================
+\section{Gross Incidence Results}
+% ============================================================
+
+\begin{frame}[shrink=5]{Gross-Cost ETR by Quintile, 2024}
+  \begin{columns}[T]
+    \column{0.60\textwidth}
+      \includegraphics[width=\linewidth]{../Quantitative/Analysis/Figures/fig_etr_gross_2024.png}
+    \column{0.37\textwidth}
+      \textbf{Key patterns (2024):}
+      \begin{itemize}
+        \item Gross ETR ranges from $\approx 0.5$\%--$1.3$\% of total expenditure
+        \item ETR is \alert{higher for lower quintiles} in most provinces (regressive gross burden)
+        \item Saskatchewan highest across all quintiles (\$1,156 avg.\ gross cost)
+        \item Alberta and Ontario exhibit steeper gradients across quintiles
+      \end{itemize}
+      \smallskip
+      \begin{keybox}{Reading the Chart}
+        Each bar = quintile; lower quintiles on left. A downward-sloping profile signals a regressive burden.
+      \end{keybox}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[shrink=5]{Gross Incidence Levels: 2021 vs 2024 (Selected)}
+  \small
+  \begin{columns}[T]
+    \column{0.48\textwidth}
+      \textbf{Ontario 2021 (gross cost, \$):}
+      \begin{center}
+        \begin{tabular}{lrr}
+          \toprule
+          Quintile & Gross & ETR\% \\
+          \midrule
+          Lowest  & 255 & 0.63 \\
+          Second  & 297 & 0.53 \\
+          Third   & 384 & 0.47 \\
+          Fourth  & 596 & 0.51 \\
+          Highest & 647 & 0.34 \\
+          \bottomrule
+        \end{tabular}
+      \end{center}
+      \textbf{Ontario 2024 (gross cost, \$):}
+      \begin{center}
+        \begin{tabular}{lrr}
+          \toprule
+          Quintile & Gross & ETR\% \\
+          \midrule
+          Lowest  & 444 &  0.99 \\
+          Second  & 776 &  1.05 \\
+          Third   & 793 &  0.84 \\
+          Fourth  & 1061 & 0.82 \\
+          Highest & 1283 & 0.52 \\
+          \bottomrule
+        \end{tabular}
+      \end{center}
+    \column{0.48\textwidth}
+      \textbf{Saskatchewan 2024 (gross cost, \$):}
+      \begin{center}
+        \begin{tabular}{lrr}
+          \toprule
+          Quintile & Gross & ETR\% \\
+          \midrule
+          Lowest  & 515 &  1.30 \\
+          Second  & 891 &  1.46 \\
+          Third   & 1006 & 1.30 \\
+          Fourth  & 1285 & 1.14 \\
+          Highest & 1751 & 0.99 \\
+          \bottomrule
+        \end{tabular}
+      \end{center}
+      \begin{keybox}{Observation}
+        From 2021 to 2024, Ontario gross costs roughly doubled in line with the carbon price. Saskatchewan's absolute costs are larger (heavier natural gas reliance), but the ETR gradient is similarly downward-sloping.
+      \end{keybox}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[shrink=15]{Provincial Average Gross Cost Over Time, 2019--2025}
+  \begin{columns}[T]
+    \column{0.60\textwidth}
+      \includegraphics[width=\linewidth]{../Quantitative/Analysis/Figures/fig_gross_cost_avg_trend.png}
+    \column{0.37\textwidth}
+      \textbf{Key patterns:}
+      \begin{itemize}
+        \item All four provinces show rising gross costs in lockstep with carbon price escalation
+        \item Saskatchewan consistently highest; Ontario lowest in earlier years
+        \item Sharp drop to zero in 2025 (wind-down convention)
+        \item Pre-2025 trend illustrates cost to median household of successive rate increments
+      \end{itemize}
+      \smallskip
+      \begin{block}{Socratic Question 3}
+        The 2025 drop to zero reflects a modelling convention, not an observed zero cost. What real-world effects might persist even if the fuel charge is removed?
+      \end{block}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[shrink=22]{Gross Incidence: Alberta vs Manitoba (2024)}
+  \small
+  \begin{columns}[T]
+    \column{0.48\textwidth}
+      \textbf{Alberta 2024:}
+      \begin{center}
+        \begin{tabular}{lrr}
+          \toprule
+          Quintile & Gross & ETR\% \\
+          \midrule
+          Lowest  & 548  & 1.14 \\
+          Second  & 970  & 1.21 \\
+          Third   & 969  & 0.92 \\
+          Fourth  & 1036 & 0.80 \\
+          Highest & 1372 & 0.57 \\
+          \bottomrule
+        \end{tabular}
+      \end{center}
+    \column{0.48\textwidth}
+      \textbf{Manitoba 2024:}
+      \begin{center}
+        \begin{tabular}{lrr}
+          \toprule
+          Quintile & Gross & ETR\% \\
+          \midrule
+          Lowest  & 358  & 0.94 \\
+          Second  & 579  & 0.96 \\
+          Third   & 717  & 0.92 \\
+          Fourth  & 1077 & 0.99 \\
+          Highest & 1452 & 0.79 \\
+          \bottomrule
+        \end{tabular}
+      \end{center}
+  \end{columns}
+  \medskip
+  \begin{keybox}{Cross-Province Heterogeneity}
+    Alberta exhibits a steeper downward ETR gradient (1.14\% $\to$ 0.57\%), while Manitoba's ETR profile is flatter and rises through the fourth quintile --- reflecting different household energy mix (Alberta: more gasoline; Manitoba: more natural gas heating).
+  \end{keybox}
+\end{frame}
+
+% ---- Transition ----
+\begin{frame}[standout]
+  \Large \textbf{Act IV: Net Incidence and CCR Adequacy}\\[10pt]
+  \normalsize Does the rebate flip the distributional verdict?
+\end{frame}
+
+% ============================================================
+\section{Net Incidence and CCR Adequacy}
+% ============================================================
+
+\begin{frame}{Net-Cost ETR: Family of Four, Base CCR, 2024}
+  \begin{columns}[T]
+    \column{0.60\textwidth}
+      \includegraphics[width=\linewidth]{../Quantitative/Analysis/Figures/fig_etr_net_family4_base_2024.png}
+    \column{0.37\textwidth}
+      \textbf{Dramatic reversal:}
+      \begin{itemize}
+        \item \alert{Negative net ETR} = household \emph{gains} net (rebate $>$ gross charge)
+        \item Lower quintiles receive net transfer in all four provinces
+        \item Upper quintiles pay positive net amount (charge $>$ rebate)
+      \end{itemize}
+      \begin{keybox}{CCR Is Highly Redistributive}
+        The lump-sum structure of the rebate turns a regressive gross burden into a \emph{progressive} net burden for most quintile-province combinations.
+      \end{keybox}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[shrink=5]{Net Incidence: Ontario and Alberta, 2021 vs 2024}
+  \small
+  \begin{columns}[T]
+    \column{0.48\textwidth}
+      \textbf{Ontario (family of four, base CCR):}
+      \begin{center}
+        \begin{tabular}{lrr}
+          \toprule
+          Quintile & 2021 & 2024 \\
+          \midrule
+          Lowest  & \textcolor{ucl-green}{$-345$} & \textcolor{ucl-green}{$-676$} \\
+          Second  & \textcolor{ucl-green}{$-303$} & \textcolor{ucl-green}{$-344$} \\
+          Third   & \textcolor{ucl-green}{$-216$} & \textcolor{ucl-green}{$-327$} \\
+          Fourth  & \textcolor{ucl-green}{$-4$}   & \textcolor{ucl-green}{$-59$} \\
+          Highest & \textcolor{ucl-red}{$+47$}  & \textcolor{ucl-red}{$+163$} \\
+          \bottomrule
+        \end{tabular}
+      \end{center}
+      \small \textcolor{ucl-green}{Green = net transfer in}, \textcolor{ucl-red}{Red = net cost out}
+    \column{0.48\textwidth}
+      \textbf{Alberta (family of four, base CCR):}
+      \begin{center}
+        \begin{tabular}{lrr}
+          \toprule
+          Quintile & 2021 & 2024 \\
+          \midrule
+          Lowest  & \textcolor{ucl-green}{$-704$} & \textcolor{ucl-green}{$-1252$} \\
+          Second  & \textcolor{ucl-green}{$-495$} & \textcolor{ucl-green}{$-830$} \\
+          Third   & \textcolor{ucl-green}{$-479$} & \textcolor{ucl-green}{$-831$} \\
+          Fourth  & \textcolor{ucl-green}{$-301$} & \textcolor{ucl-green}{$-764$} \\
+          Highest & \textcolor{ucl-green}{$-223$} & \textcolor{ucl-green}{$-428$} \\
+          \bottomrule
+        \end{tabular}
+      \end{center}
+      \begin{keybox}{Alberta Exception}
+        In Alberta, even the highest quintile receives a net transfer by 2024 --- suggesting the CCR more than covers gross charges at all income levels. CCR generosity relative to costs is highest in AB.
+      \end{keybox}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[shrink=15]{Kakwani Index Heatmap: Progressivity Across Provinces and Years}
+  \begin{columns}[T]
+    \column{0.65\textwidth}
+      \includegraphics[width=\linewidth]{../Quantitative/Analysis/Figures/kakwani_heatmap_facets_combined.png}
+    \column{0.32\textwidth}
+      \textbf{Reading the heatmap:}
+      \begin{itemize}
+        \item Each cell: province $\times$ year
+        \item \textbf{Blue}: regressive ($\Kak < 0$)
+        \item \textbf{Red/orange}: progressive ($\Kak > 0$)
+        \item Three measures shown: direct tax, gross cost, net (single adult base CCR)
+      \end{itemize}
+      \medskip
+      \textbf{Pattern:}
+      \begin{itemize}
+        \item Direct and gross costs: consistently regressive ($\Kak \approx -0.03$ to $-0.14$)
+        \item Net cost: consistently \emph{progressive} ($\Kak \approx +0.10$ to $+0.70$)
+        \item The rebate drives a sign reversal in all four provinces
+      \end{itemize}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[shrink=18]{Kakwani Indices: Summary Table}
+  \small
+  \begin{columns}[T]
+    \column{0.48\textwidth}
+      \textbf{Gross cost Kakwani (selected years):}
+      \begin{center}
+        \begin{tabular}{llr}
+          \toprule
+          Province & Year & $\Kak$ (gross) \\
+          \midrule
+          Ontario & 2021 & $-0.095$ \\
+          Ontario & 2024 & $-0.123$ \\
+          Alberta & 2021 & $-0.109$ \\
+          Alberta & 2024 & $-0.139$ \\
+          Manitoba & 2021 & $-0.033$ \\
+          Manitoba & 2024 & $-0.030$ \\
+          Saskatchewan & 2021 & $-0.106$ \\
+          Saskatchewan & 2024 & $-0.075$ \\
+          \bottomrule
+        \end{tabular}
+      \end{center}
+    \column{0.48\textwidth}
+      \textbf{Net cost Kakwani --- single adult base CCR:}
+      \begin{center}
+        \begin{tabular}{llr}
+          \toprule
+          Province & Year & $\Kak$ (net) \\
+          \midrule
+          Ontario & 2021 & $+0.294$ \\
+          Ontario & 2024 & $+0.174$ \\
+          Alberta & 2021 & $+0.513$ \\
+          Alberta & 2024 & $+0.583$ \\
+          Manitoba & 2021 & $+0.697$ \\
+          Manitoba & 2024 & $+0.573$ \\
+          Saskatchewan & 2021 & $+0.221$ \\
+          Saskatchewan & 2024 & $+0.250$ \\
+          \bottomrule
+        \end{tabular}
+      \end{center}
+      \begin{keybox}{Net is Strongly Progressive}
+        Across all province-year pairs, $\Kak > 0$ for net cost. Manitoba and Alberta show the strongest progressivity ($\Kak > 0.5$), consistent with lower income inequality and generous CCR schedules relative to direct costs.
+      \end{keybox}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[shrink=5]{CCR Adequacy: Which Quintiles Net Out Ahead?}
+  \begin{columns}[T]
+    \column{0.55\textwidth}
+      \textbf{Definition:} Adequacy = rebate $> $ gross charge $\Rightarrow$ net cost negative $\Rightarrow$ household gains
+      \medskip
+
+      \textbf{Result by 2024 (family of four, base CCR):}
+      \begin{itemize}
+        \item \textbf{Alberta:} All five quintiles net ahead (even Q5 receives $-\$428$)
+        \item \textbf{Ontario:} Q1--Q4 net ahead; Q5 pays $+\$163$
+        \item \textbf{Manitoba:} Q1--Q4 net ahead; Q5 pays $+\$252$
+        \item \textbf{Saskatchewan:} Q1--Q4 net ahead; Q5 pays $+\$247$
+      \end{itemize}
+      \medskip
+      \textbf{CCR architecture matters:} The base CCR amounts for family of four in 2024 are \$1,120 (ON/MB/SK) and \$1,800 (AB).
+    \column{0.42\textwidth}
+      \begin{keybox}{Policy Implication}
+        For a family of four, the CCR was more than adequate to offset the gross fuel charge for the bottom four quintiles in all four provinces as of 2024. The highest quintile is the net contributor under a progressive design.
+      \end{keybox}
+      \smallskip
+      \begin{alertblock}{Rural Supplement Amplifies this Effect}
+        With the 2024 rural supplement (+20\%), all quintiles in all four provinces would net out ahead under the family-of-four schedule.
+      \end{alertblock}
+  \end{columns}
+\end{frame}
+
+% ---- Transition ----
+\begin{frame}[standout]
+  \Large \textbf{Act V: Policy Implications}\\[10pt]
+  \normalsize What does the incidence analysis tell us about carbon pricing design?
+\end{frame}
+
+% ============================================================
+\section{Policy Implications and Conclusions}
+% ============================================================
+
+\begin{frame}[shrink=5]{The Distributional Verdict: Three Key Facts}
+  \begin{enumerate}
+    \item[\textbf{F1}] \textbf{Gross burden is regressive:} The fuel charge imposes a higher share of household expenditure on lower-income quintiles in all four provinces. Kakwani indices range from $-0.03$ (MB, mild) to $-0.14$ (AB, 2024).
+    \bigskip
+    \item[\textbf{F2}] \textbf{Net burden is progressive:} Subtracting the lump-sum CCR reverses the distributional verdict. Net Kakwani indices are strongly positive (+0.17 to +0.70 across province-year pairs).
+    \bigskip
+    \item[\textbf{F3}] \textbf{CCR adequacy is near-universal:} By 2024, families of four in the bottom four quintiles in all four provinces receive more in CCR than they pay in gross fuel charges under the base schedule. Alberta's CCR is sufficient even for Q5.
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}[shrink=5]{Design Lessons: Rebate Architecture Drives Progressivity}
+  \begin{columns}[T]
+    \column{0.55\textwidth}
+      \textbf{What makes the Canadian system progressive in net?}
+      \begin{itemize}
+        \item \textbf{Universality:} Rebate delivered to all eligible households, not clawed back with income
+        \item \textbf{Lump sum vs proportional:} Same dollar rebate per household type is a larger share of lower-income household budgets
+        \item \textbf{CRA delivery:} Filed through income tax; high take-up even in lower-income households
+        \item \textbf{Escalating charge with fixed (nominally growing) rebate:} As carbon price rises, the lump-sum rebate structure means proportional relief is larger for lower earners
+      \end{itemize}
+    \column{0.42\textwidth}
+      \begin{keybox}{Counterfactual}
+        If rebate were proportional to consumption (returning more to high-use households), the net burden would remain regressive. Universal lump-sum is the key progressive instrument.
+      \end{keybox}
+      \medskip
+      \begin{block}{International Comparison}
+        Canada's CCR model has been cited as a template for progressive carbon pricing in other jurisdictions (cf.\ PBO 2022; Environment Canada annual reports). The key design feature is \emph{universal lump-sum recycling}.
+      \end{block}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[shrink=5]{Cross-Province Heterogeneity: Why Does It Matter?}
+  \begin{columns}[T]
+    \column{0.55\textwidth}
+      \textbf{Sources of provincial variation in incidence:}
+      \begin{enumerate}
+        \item \textbf{Energy mix:} SK and AB households spend more on natural gas (cold climate, larger homes); higher absolute gross costs
+        \item \textbf{Income distribution:} Lower Gini in MB ($\approx 0.28$) vs ON ($\approx 0.34$) --- affects Kakwani even at same ETR
+        \item \textbf{Household counts and density:} Urban ON has lower vehicle use per household; rural SK/MB has high gasoline burden
+        \item \textbf{CCR schedule generosity:} AB CCR was historically higher (offset by no provincial carbon levy)
+      \end{enumerate}
+    \column{0.42\textwidth}
+      \begin{keybox}{Policy Heterogeneity}
+        A uniform federal price does not produce uniform distributional outcomes. Province-level adaptation of CCR schedules may be necessary to achieve comparable adequacy across regions.
+      \end{keybox}
+      \medskip
+      \begin{alertblock}{Model Limitation}
+        This model is partial equilibrium: no behavioural response (demand elasticities not modelled), no general equilibrium price effects on wages and non-energy goods beyond the calibrated wedge.
+      \end{alertblock}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[shrink=5]{Limitations and Extensions}
+  \begin{columns}[T]
+    \column{0.48\textwidth}
+      \textbf{Known limitations:}
+      \begin{itemize}
+        \item SHS expenditure interpolated/extrapolated for 5 of 7 years
+        \item No demand elasticity: actual consumption may fall as price rises (progressive bias in gross burden)
+        \item Indirect wedge is province-average, not quintile-specific
+        \item Partial equilibrium: no wage, output, or labour-supply effects
+        \item Five-quintile aggregation masks within-quintile heterogeneity
+      \end{itemize}
+    \column{0.48\textwidth}
+      \textbf{Productive extensions:}
+      \begin{itemize}
+        \item Incorporate demand elasticities by fuel and income group (e.g., from Borenstein \& Davis 2016)
+        \item Extend to Part II OBPS via input-output pass-through
+        \item Include broader fiscal-year framing to align with PBO comparisons
+        \item Dynamic analysis: Kakwani over a household's lifecycle, not a single year
+        \item Household-level microdata (PUMF) to replace quintile aggregation
+      \end{itemize}
+      \begin{block}{PBO Benchmark}
+        The PBO (2022) finds broadly similar directional results but uses a more comprehensive channel framework. Directional agreement strengthens confidence in the reduced-form incidence approach.
+      \end{block}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Summary and Key Takeaways}
+  \begin{keybox}{The Bottom Line}
+    Canada's federal fuel charge is regressive in gross incidence --- lower-income households bear a larger share of their expenditure --- but the Canada Carbon Rebate converts this into a \textbf{progressive net burden} across all four backstop provinces. By 2024, families of four in the bottom 80\% of the income distribution in all four provinces \textbf{receive more in rebates than they pay in fuel charges}.
+  \end{keybox}
+  \bigskip
+  \textbf{Three takeaways for carbon pricing design:}
+  \begin{enumerate}
+    \item The distributional verdict depends critically on the \emph{recycling mechanism} --- lump-sum rebates are inherently more progressive than proportional recycling
+    \item Province-level heterogeneity in energy use and income distribution means a uniform price produces different incidence profiles; rebate calibration matters
+    \item As the carbon price escalates, the adequacy advantage for lower quintiles grows, but so do absolute costs for all households
+  \end{enumerate}
+\end{frame}
+
+% ============================================================
+\section*{References and Appendix}
+% ============================================================
+
+\begin{frame}{References}
+  \small
+  \begin{itemize}
+    \item Canada Revenue Agency. (n.d.). \textit{Fuel charge rates}. Government of Canada.
+    \item Department of Finance Canada. (2018--2024). \textit{Climate Action Incentive / Canada Carbon Rebate backgrounders}. Government of Canada.
+    \item Environment and Climate Change Canada. (2021, 2023). \textit{GGPPA Annual Reports}. Government of Canada.
+    \item Office of the Parliamentary Budget Officer. (2022). \textit{A distributional analysis of federal carbon pricing}. PBO report RP-2122-032-S.
+    \item Statistics Canada. Tables 11-10-0223-01, 18-10-0001-01, 36-10-0101-01, 25-10-0060-01.
+  \end{itemize}
+  \bigskip
+  \small \textit{Full bibliography in \texttt{Bibliography\_base.bib}. All model outputs reproducible from \texttt{Quantitative/Analysis/v4/compute\_ggppa\_progressivity\_v4.py}.}
+\end{frame}
+
+\begin{frame}{Appendix A: Internal Consistency Checks}
+  The v4 model satisfies the following identities exactly:
+  \begin{align*}
+    \texttt{direct\_tax} &= \texttt{tax\_gasoline} + \texttt{tax\_oil} + \texttt{tax\_ng} \\
+    \texttt{gross\_cost}  &= \texttt{direct\_tax} \cdot (1 + \kappa_{\prov\yr}) \\
+    \texttt{indirect\_cost} &= \texttt{gross\_cost} - \texttt{direct\_tax} \\
+    \texttt{net\_type} &= \texttt{gross\_cost} - R^{\text{type}}_{\prov\yr} \\
+    \texttt{gross\_cost}_{2025} &= 0 \quad (\text{wind-down convention})
+  \end{align*}
+  \medskip
+  The calibration crosswalk confirms that household-weighted average gross costs match Finance Canada anchors to within floating-point precision in all anchor years (2021, 2022, 2024).
+\end{frame}
+
+\begin{frame}{Appendix B: CCR Schedules (Annual, \$ per household)}
+  \small
+  \begin{center}
+    \begin{tabular}{llcccc}
+      \toprule
+      Year & Type & ON & MB & SK & AB \\
+      \midrule
+      2021 & Single & 300 & 360 & 360 & 490 \\
+      2021 & Couple & 450 & 540 & 540 & 735 \\
+      2021 & Family of 4 & 600 & 720 & 720 & 980 \\
+      \midrule
+      2024 & Single & 560 & 600 & 752 & 900 \\
+      2024 & Couple & 840 & 900 & 1128 & 1350 \\
+      2024 & Family of 4 & 1120 & 1200 & 1504 & 1800 \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  \medskip
+  \small \textit{Note: 2025 schedules set to zero (policy wind-down). Rural supplement multiplies base by $(1 + \tau_\yr)$: 10\% through 2023, 20\% in 2024.}
+\end{frame}
+
+\begin{frame}[shrink=5]{Appendix C: Notation Registry}
+  \small
+  \begin{center}
+    \begin{tabular}{ll}
+      \toprule
+      Symbol & Definition \\
+      \midrule
+      $\prov, \quint, \yr$ & Province, income quintile, year indices \\
+      $E^{x}_{\prov\quint\yr}$ & Household expenditure on category $x$ (\$) \\
+      $P^{x}_{\prov\yr}$ & Retail price of fuel $x$ (\$/L or \$/m$^3$) \\
+      $\widehat{Q}^{x}_{\prov\quint\yr}$ & Imputed physical quantity of fuel $x$ \\
+      $r^{x}_{\prov\yr}$ & Statutory fuel charge rate for fuel $x$ \\
+      $T^{\text{dir}}_{\prov\quint\yr}$ & Direct fuel charge paid (\$) \\
+      $\kappa_{\prov\yr}$ & Indirect cost wedge (dimensionless) \\
+      $T^{\text{gross}}_{\prov\quint\yr}$ & Gross cost = direct $\times$ $(1 + \kappa)$ \\
+      $R^{\text{type}}_{\prov\yr}$ & CCR rebate by household type (\$) \\
+      $T^{\text{net,type}}_{\prov\quint\yr}$ & Net cost = gross $-$ rebate \\
+      $\ETR(X)$ & Effective tax rate = $X / E^{\text{tot}}$ \\
+      $\Kak$ & Kakwani index = $C(X) - G(E^{\text{tot}})$ \\
+      $w_{\prov\quint\yr}$ & Household count weight \\
+      $\phi_\prov$ & Province-specific GJ/dollar factor (nat.\ gas) \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+\end{frame}
+
+\end{document}

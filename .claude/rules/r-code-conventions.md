@@ -5,6 +5,12 @@ paths:
   - "scripts/**/*.R"
 ---
 
+> **Note (GGPPA project):** The primary quantitative analysis uses **Python**, not R.
+> Python code lives in `Quantitative/Analysis/v4/`. Variable conventions (p, q, t subscripts;
+> ETR definition; Kakwani index) are documented in MEMORY.md under "GGPPA Project Context."
+> R may still be used for supplementary analysis or figure generation — these standards apply
+> to any such R scripts.
+
 # R Code Standards
 
 **Standard:** Senior Principal Data Engineer + PhD researcher quality

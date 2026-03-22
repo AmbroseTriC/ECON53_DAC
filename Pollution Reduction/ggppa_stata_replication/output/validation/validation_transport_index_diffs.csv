@@ -1,0 +1,69 @@
+year,group,mean_index,mean_index_py,absdiff_mean_index,fail
+1990,Early federal fuel charge,69.593445,69.593445,0,0
+1991,Early federal fuel charge,67.930016,67.930016,0,0
+1992,Early federal fuel charge,69.073784,69.073784,0,0
+1993,Early federal fuel charge,70.212845,70.212845,0,0
+1994,Early federal fuel charge,74.242409,74.242409,0,0
+1995,Early federal fuel charge,75.026573,75.026573,0,0
+1996,Early federal fuel charge,76.78923,76.78923,0,0
+1997,Early federal fuel charge,78.466019,78.466019,0,0
+1998,Early federal fuel charge,79.670418,79.670418,0,0
+1999,Early federal fuel charge,82.347893,82.347893,0,0
+2000,Early federal fuel charge,83.728317,83.728317,0,0
+2001,Early federal fuel charge,84.068993,84.068993,0,0
+2002,Early federal fuel charge,85.931549,85.931549,0,0
+2003,Early federal fuel charge,87.5522,87.5522,0,0
+2004,Early federal fuel charge,89.671768,89.671768,0,0
+2005,Early federal fuel charge,91.460808,91.460808,0,0
+2006,Early federal fuel charge,93.355911,93.355911,0,0
+2007,Early federal fuel charge,96.22068,96.22068,0,0
+2008,Early federal fuel charge,95.852066,95.852066,0,0
+2009,Early federal fuel charge,95.489174,95.489174,0,0
+2010,Early federal fuel charge,99.709152,99.709152,0,0
+2011,Early federal fuel charge,100.74606,100.74606,0,0
+2012,Early federal fuel charge,102.81336,102.81336,0,0
+2013,Early federal fuel charge,101.51769,101.51769,0,0
+2014,Early federal fuel charge,99.173965,99.173965,0,0
+2015,Early federal fuel charge,98.25621,98.25621,0,0
+2016,Early federal fuel charge,98.77993,98.77993,0,0
+2017,Early federal fuel charge,97.564369,97.564369,0,0
+2018,Early federal fuel charge,100,100,0,0
+2019,Early federal fuel charge,98.899223,98.899223,0,0
+2020,Early federal fuel charge,84.812096,84.812096,0,0
+2021,Early federal fuel charge,86.661285,86.661285,0,0
+2022,Early federal fuel charge,88.55645,88.55645,0,0
+2023,Early federal fuel charge,89.387733,89.387733,0,0
+1990,Never federal fuel charge (BC/QC),72.300774,72.300774,0,0
+1991,Never federal fuel charge (BC/QC),70.219917,70.219917,0,0
+1992,Never federal fuel charge (BC/QC),71.83577,71.83577,0,0
+1993,Never federal fuel charge (BC/QC),74.267761,74.267761,0,0
+1994,Never federal fuel charge (BC/QC),77.945,77.945,0,0
+1995,Never federal fuel charge (BC/QC),79.993195,79.993195,0,0
+1996,Never federal fuel charge (BC/QC),82.303337,82.303337,0,0
+1997,Never federal fuel charge (BC/QC),84.317032,84.317032,0,0
+1998,Never federal fuel charge (BC/QC),86.000504,86.000504,0,0
+1999,Never federal fuel charge (BC/QC),86.973732,86.973732,0,0
+2000,Never federal fuel charge (BC/QC),85.798492,85.798492,0,0
+2001,Never federal fuel charge (BC/QC),84.538445,84.538445,0,0
+2002,Never federal fuel charge (BC/QC),85.111572,85.111572,0,0
+2003,Never federal fuel charge (BC/QC),89.767044,89.767044,0,0
+2004,Never federal fuel charge (BC/QC),92.79393,92.79393,0,0
+2005,Never federal fuel charge (BC/QC),90.819878,90.819878,0,0
+2006,Never federal fuel charge (BC/QC),90.823051,90.823051,0,0
+2007,Never federal fuel charge (BC/QC),94.409775,94.409775,0,0
+2008,Never federal fuel charge (BC/QC),95.383499,95.383499,0,0
+2009,Never federal fuel charge (BC/QC),92.977905,92.977905,0,0
+2010,Never federal fuel charge (BC/QC),92.026459,92.026459,0,0
+2011,Never federal fuel charge (BC/QC),90.564934,90.564934,0,0
+2012,Never federal fuel charge (BC/QC),91.5485,91.5485,0,0
+2013,Never federal fuel charge (BC/QC),92.250618,92.250618,0,0
+2014,Never federal fuel charge (BC/QC),90.552902,90.552902,0,0
+2015,Never federal fuel charge (BC/QC),91.608238,91.608238,0,0
+2016,Never federal fuel charge (BC/QC),95.216164,95.216164,0,0
+2017,Never federal fuel charge (BC/QC),98.29554,98.29554,0,0
+2018,Never federal fuel charge (BC/QC),100,100,0,0
+2019,Never federal fuel charge (BC/QC),99.945007,99.945007,0,0
+2020,Never federal fuel charge (BC/QC),87.191254,87.191254,0,0
+2021,Never federal fuel charge (BC/QC),93.529243,93.529243,0,0
+2022,Never federal fuel charge (BC/QC),98.381081,98.381081,0,0
+2023,Never federal fuel charge (BC/QC),99.034454,99.034454,0,0

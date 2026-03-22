@@ -1,0 +1,28 @@
+# DAC Section 3.3 Draft — Data Analysis Component
+
+**Target location:** ECON0053 Draft.docx → Section 3, "Data Analysis Component (DACs)"
+**Word limit:** ~750 words total (both sub-sections combined)
+**Figures:** 3 (net ETR, Kakwani heatmap, event study)
+
+---
+
+## 3.1 Progressivity of the Fuel Charge and CCR
+
+Our first data analysis evaluates the distributional incidence of the GGPPA fuel charge and Canada Carbon Rebate (CCR) across the household income distribution. We construct a reduced-form incidence model using Statistics Canada's Survey of Household Spending (Table 11-10-0223-01), consumer price data (Table 18-10-0001-01), and household counts (Table 36-10-0101-01), covering Ontario, Manitoba, Saskatchewan, and Alberta from 2019 to 2024. The model imputes household fuel quantities from expenditure data—dividing gasoline and heating oil spending by annual average retail prices, and converting natural gas expenditure to physical units using province-specific GJ-per-dollar factors—then applies statutory fuel charge rates from the CRA schedule to compute direct fuel charges. Indirect price effects on other goods and services are captured through a multiplicative wedge calibrated to Department of Finance Canada's published average household cost-impact figures. The gross fuel charge burden (direct plus indirect) is compared against CCR rebate schedules to determine net household incidence, and effective tax rates (ETRs) are computed as the ratio of each burden measure to total household expenditure.
+
+The gross fuel charge is unambiguously regressive. In 2024, the lowest income quintile faces a gross ETR of 0.94–1.30% across the four provinces, compared with 0.52–0.99% for the highest quintile; Kakwani indices for the gross burden range from −0.03 (Manitoba) to −0.14 (Alberta), confirming that the tax falls proportionally more heavily on lower-expenditure households. This regressivity reflects the well-documented pattern that lower-income households devote a larger share of total spending to energy and fuel (Tombe and Winter, 2024).
+
+The CCR rebate, however, substantially reverses this distributional gradient. Under the base schedule for a family of four, the lowest quintile receives a net transfer in every province, with net ETRs ranging from −1.51% (Ontario) to −2.60% (Alberta)—meaning the rebate exceeds the full gross cost by a considerable margin. The highest quintile, by contrast, ranges from a modest net transfer of −0.18% in Alberta to a small net cost of +0.14% in Manitoba and Saskatchewan. Kakwani indices for net incidence (computed for a single adult under the base schedule) are uniformly positive across all province-years, ranging from +0.17 (Ontario, 2024) to +0.70 (Manitoba, 2021), indicating that the combined fuel charge and rebate system is progressive relative to household expenditure.
+
+> **Figure 1:** Net ETR by quintile, family of four (base CCR), 2024 — `fig_etr_net_family4_base_2024.png`
+> **Figure 2:** Kakwani heatmap, gross vs net incidence (single adult, base CCR) — `kakwani_heatmap_facets_combined.png`
+
+---
+
+## 3.2 Environmental Effectiveness: Transport Emissions
+
+Our second data analysis assesses the environmental effectiveness of the GGPPA by estimating its causal impact on transport greenhouse gas emissions. Using Environment and Climate Change Canada's official province-by-sector GHG inventory (1990–2023) and CRA fuel charge rate schedules, we implement a continuous-treatment difference-in-differences design that exploits variation in the timing and intensity of the federal fuel charge across provinces. The preferred specification regresses the natural logarithm of provincial transport emissions on the annual average federal gasoline charge (in cents per litre), with province and year fixed effects and province-specific linear trends, using the 2005–2023 sample. Province-specific trends are essential because pre-treatment emission trajectories differ substantially across provinces—Alberta's transport emissions were rising, Ontario's were relatively flat, and Manitoba's were declining—and without accounting for these heterogeneous trends, a standard two-way fixed effects estimator would conflate pre-existing trajectories with the treatment effect. Standard errors are clustered at the province level.
+
+The preferred estimate yields β = −0.0093 (SE = 0.0046, p = 0.046), implying that each additional cent per litre of federal fuel charge is associated with approximately 0.92% lower provincial transport emissions. Applied to the 2023 calendar-year-average backstop rate of 13.495 cents per litre, this corresponds to an implied reduction of approximately 11.8% relative to a zero-federal-charge counterfactual (95% CI: −22.0% to −0.2%). Several diagnostic checks support the credibility of this estimate. An event-study specification shows no evidence of differential pre-trends: lead coefficients are small and statistically indistinguishable from zero, while post-treatment coefficients turn progressively negative, consistent with a cumulative behavioural response to rising fuel charges. As a placebo test, the continuous-treatment specification (with province-specific trends) applied to residential building emissions—driven primarily by heating fuels and thus less directly exposed to the gasoline charge used as the treatment variable—produces null results, increasing confidence that the transport result reflects a genuine policy effect rather than broad province-specific decarbonisation trends (see Data Analysis Appendix for full robustness results).
+
+> **Figure 3:** Event study, transport emissions — `figure_3_event_study_transport_stata.png`

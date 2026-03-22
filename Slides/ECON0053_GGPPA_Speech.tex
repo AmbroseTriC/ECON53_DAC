@@ -1,0 +1,120 @@
+% ============================================================
+%  ECON0053 Tax Policy Presentation Speech
+%  10-minute script (~1,500 words, ~1.25 min per slide)
+%
+%  Compile: xelatex ECON0053_GGPPA_Speech.tex
+% ============================================================
+
+\documentclass[12pt, a4paper]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{fontspec}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{titlesec}
+
+\definecolor{ucl-purple}{RGB}{82, 26, 128}
+\titleformat{\section}{\large\bfseries\color{ucl-purple}}{}{0em}{}
+\titleformat{\subsection}{\normalsize\itshape\color{gray}}{}{0em}{}
+
+\setlength{\parskip}{6pt}
+\setlength{\parindent}{0pt}
+
+\title{\textbf{ECON0053 Presentation Speech}}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+\noindent\textit{Target duration: 10 minutes. Approximate timing shown per slide. Read at a natural pace; do not rush.}
+
+\bigskip
+
+% ============================
+\section{Slide 1 --- Policy Background \hfill \normalfont\textit{[1:15]}}
+% ============================
+
+Good morning/afternoon. Today we will evaluate Canada's federal carbon pricing policy---the Greenhouse Gas Pollution Pricing Act, or GGPPA---through three lenses: equity, allocative efficiency, and environmental effectiveness.
+
+The GGPPA created a two-part system. First, a consumer fuel charge applied a per-unit levy on gasoline, natural gas, and many other types of fuel in backstop provinces---Ontario, Manitoba, Saskatchewan, and Alberta---that did not meet the federal pricing benchmark. Second, the Output-Based Pricing System applied to large industrial emitters, preserving incentives to abate while moderating competitiveness concerns for trade-exposed industries.
+
+Revenue from the fuel charge was recycled through the Canada Carbon Rebate---a flat, quarterly lump-sum payment delivered to all eligible households through the CRA tax system. Critically, every household in a province receives the same rebate regardless of income. The carbon price escalated from twenty dollars per tonne in 2019 to eighty dollars per tonne in 2024, before the fuel charge was repealed effective April 2025.
+
+The central question for this presentation is: was the GGPPA an improvement to the tax system?
+
+% ============================
+\section{Slide 2 --- Literature Review \hfill \normalfont\textit{[1:15]}}
+% ============================
+
+The existing literature offers three perspectives. First, on distributional impact, the Parliamentary Budget Officer finds that most backstop-province households are net beneficiaries when we compare CCR payments against direct fuel charge costs. Bagnoli's analysis goes further: when you include employment and investment income effects from the carbon price, the system becomes even more progressive.
+
+Second, on effectiveness, Linden-Fraser and colleagues argue that significant emission reductions occurred between 2021 and 2024, with industrial carbon pricing under the Emissions Trading System driving much of the improvement. They find no industry reached a ``significant difficulty'' threshold in terms of profit impacts.
+
+Third, and most provocatively, Mildenberger and others conducted a five-wave panel survey showing that Canadians have very low awareness of how much they actually receive in rebates, and they systematically underestimate the CCR amount. An experiment that revealed the true rebate to Ontario and Saskatchewan respondents did not increase support for the policy---paradoxically, it reduced their belief that the rebate was sufficient. This tells us that public support is driven by perceived incidence, not actual incidence, and helps explain why the policy was ultimately repealed despite being net-progressive.
+
+% ============================
+\section{Slide 3 --- Tax Incidence Theory \hfill \normalfont\textit{[1:15]}}
+% ============================
+
+Before turning to the data analysis, I want to establish the theoretical foundation for incidence. Although the fuel charge is formally remitted by fuel distributors upstream, the key question is who actually bears the burden.
+
+The standard result in public finance is that the side of the market with lower elasticity bears more of the tax. For gasoline, Hughes, Knittel, and Sperling show that short-run demand is highly price-inelastic, and Coyle and co-authors find supply substantially more elastic than demand. This means the ratio of supply elasticity to the absolute value of demand elasticity is much greater than one, so consumers bear the bulk of the levy.
+
+This theoretical prediction was confirmed empirically in April 2025, when Ontario gasoline prices dropped sharply following the removal of the fuel charge---strong evidence that the charge had been fully embedded in consumer prices. On this basis, our data analysis component assumes full consumer pass-through, and we evaluate incidence across income quintiles on that assumption.
+
+% ============================
+\section{Slide 4 --- Allocative Efficiency \hfill \normalfont\textit{[1:15]}}
+% ============================
+
+Next, consider allocative efficiency. The fuel charge acts as a corrective Pigouvian tax. In the partial-equilibrium diagram, the market equilibrium without the tax is at the quantity where marginal private cost equals demand---but this exceeds the social optimum because it ignores the marginal external cost of emissions. The deadweight loss from overproduction is the triangle between these curves.
+
+A Pigouvian tax set equal to the marginal external cost would internalise the externality and move the economy toward the social optimum. However, the GGPPA does not operate as a pure Pigouvian tax. The OBPS moderates the penalty on industrial output, meaning the actual quantity produced under the policy lies between the unregulated market quantity and the Pigouvian optimum. This leaves some residual deadweight loss but was a deliberate design choice to protect emissions-intensive, trade-exposed industries from carbon leakage.
+
+There is also a revenue-raising dimension. Because fuel demand is inelastic, the inverse elasticity rule---or Ramsey principle---suggests that taxing fuel at a higher rate is efficient from a revenue-raising standpoint. This creates the possibility of a ``double dividend'': the tax corrects the externality while also raising revenue with minimal excess burden.
+
+% ============================
+\section{Slide 5 --- DAC I: Progressivity \hfill \normalfont\textit{[1:15]}}
+% ============================
+
+Now I turn to the first data analysis component: distributional incidence. Using Statistics Canada household expenditure survey data, we impute fuel quantities by province, income quintile, and year, then apply the statutory fuel charge rates and a calibrated indirect cost wedge to compute gross fuel charge burdens. Subtracting the CCR gives the net burden.
+
+The results show three key facts. First, the gross burden is regressive: the Kakwani index ranges from minus 0.03 to minus 0.14, meaning lower-income quintiles pay a higher share of their expenditure. Second, the net burden---after subtracting the lump-sum CCR---is strongly progressive, with Kakwani indices ranging from plus 0.17 to plus 0.70. The sign reversal is driven entirely by the flat rebate structure. Third, by 2024, families of four in the bottom four quintiles in all four provinces receive more in CCR than they pay in gross fuel charges. In Ontario, the lowest quintile has a net transfer in of 676 dollars, while only the highest quintile pays a positive net cost of 163 dollars. Alberta's CCR is so generous that even the top quintile receives a net transfer.
+
+The key insight is that universal lump-sum recycling is the mechanism that makes an otherwise regressive energy tax progressive.
+
+% ============================
+\section{Slide 6 --- DAC II: Pollution Reduction \hfill \normalfont\textit{[1:15]}}
+% ============================
+
+The second data analysis component asks: did the federal fuel charge actually reduce emissions? We estimate a continuous-treatment difference-in-differences model using Environment Canada's official provincial greenhouse gas inventory from 2005 to 2023. The treatment variable is the annual average federal gasoline charge in cents per litre, which varies across provinces and years based on staggered entry into the federal backstop.
+
+Our preferred specification includes province fixed effects, year fixed effects, and province-specific linear trends, with standard errors clustered by province. The estimated coefficient is minus 0.0093, statistically significant at the five percent level. Because the outcome is log-transformed, this is a semi-elasticity: each additional cent per litre is associated with about 0.92 percent lower provincial transport emissions. At the 2023 backstop rate of 13.5 cents per litre, the implied reduction is approximately 11.8 percent relative to a zero-charge counterfactual, with a 95 percent confidence interval from minus 22 percent to minus 0.2 percent.
+
+A residential-buildings placebo---where we would not expect a transport-fuel tax to operate---returns a near-zero coefficient with a p-value of 0.96, supporting the interpretation that the effect operates through the transport channel specifically.
+
+% ============================
+\section{Slide 7 --- Evaluation and Limitations \hfill \normalfont\textit{[1:15]}}
+% ============================
+
+This evidence supports the GGPPA as a well-designed policy, but several limitations warrant caution. The pollution reduction result is specification-sensitive: without province-specific trends, the effect is statistically insignificant. With only ten provinces available for clustering, inference is inherently fragile. The controls---Quebec and British Columbia---are not truly untreated; they operate their own carbon pricing systems, so our estimates capture the incremental federal effect, not the effect of carbon pricing versus none.
+
+On the incidence side, our model is partial equilibrium: we do not account for labour market effects, wage adjustments, or general equilibrium price changes beyond the calibrated indirect wedge. The expenditure data are observed only in three survey years and interpolated otherwise. And the analysis covers only the short run---2019 to 2023---so long-term behavioural adaptation and investment effects are not captured.
+
+Perhaps the most striking evaluation point is political: the policy was repealed despite being net-progressive and environmentally effective. Mildenberger's findings suggest that rebate salience, not actual incidence, determines political survival.
+
+% ============================
+\section{Slide 8 --- Conclusion \hfill \normalfont\textit{[1:00]}}
+% ============================
+
+To conclude: on the three normative criteria, the GGPPA represents a net improvement to the tax system.
+
+On equity, the gross fuel charge is regressive, but the lump-sum Canada Carbon Rebate converts this into a progressive net burden. Eighty percent of households are net beneficiaries.
+
+On efficiency, the fuel charge acts as a Pigouvian correction that internalises the emissions externality. Inelastic demand justifies the rate under Ramsey principles, and the OBPS design moderates competitiveness costs.
+
+On effectiveness, our difference-in-differences analysis provides suggestive evidence of roughly 12 percent lower transport emissions at the 2023 rate, though this should be stated with caution given the specification sensitivity.
+
+The honest bottom line is: the evidence supports effectiveness, but not with the precision that would justify certainty. And the policy lesson is clear---a well-designed carbon tax can be progressive, efficient, and effective, but the salience of the rebate is essential for political survival.
+
+Thank you.
+
+\end{document}

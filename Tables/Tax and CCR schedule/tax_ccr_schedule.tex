@@ -1,0 +1,68 @@
+\begin{table}[htbp]
+\centering
+\caption{GGPPA fuel-charge schedule by policy year}
+\label{tab:ggppa_tax_schedule}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{rrrrrrr}
+\toprule
+Year & Carbon price & Gasoline & Light fuel oil & Natural gas & Natural gas & Rural CCR \\
+& (\$/tCO$_2$e) & (\$/L) & (\$/L) & (\$/m$^3$) & (\$/GJ) & supplement \\
+\midrule
+2019 & 20 & 0.0442 & 0.0537 & 0.0391 & 1.0500 & 10\% \\
+2020 & 30 & 0.0663 & 0.0805 & 0.0587 & 1.5763 & 10\% \\
+2021 & 40 & 0.0884 & 0.1073 & 0.0783 & 2.1026 & 10\% \\
+2022 & 50 & 0.1105 & 0.1341 & 0.0979 & 2.6289 & 10\% \\
+2023 & 65 & 0.1431 & 0.1738 & 0.1239 & 3.3271 & 10\% \\
+2024 & 80 & 0.1761 & 0.2139 & 0.1525 & 4.0951 & 20\% \\
+2025 & 0 & 0.0000 & 0.0000 & 0.0000 & 0.0000 & 0\% \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.5em}
+\parbox{0.94\textwidth}{\footnotesize \textit{Notes:} Fuel-charge rates are the policy-year values used in the v4 incidence model, aligned to the fuel-charge year start date (for example, the 2024 row corresponds to the April 2024 to March 2025 schedule). The natural-gas rate in \$/GJ is derived using the CRA Schedule 2 conversion factor $1\ \mathrm{GJ}=26.853\ \mathrm{m}^3$. The 2025 row is a model wind-down convention with all consumer fuel-charge rates set to zero.}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Annual CCR base schedule by year, household type, and province}
+\label{tab:ccr_schedule}
+\small
+\setlength{\tabcolsep}{7pt}
+\begin{tabular}{llrrrr}
+\toprule
+Year & Household type & Ontario & Manitoba & Saskatchewan & Alberta \\
+\midrule
+2019 & Single adult & 154 & 170 & 305 & 0 \\
+2019 & Couple & 231 & 255 & 457 & 0 \\
+2019 & Family of 4 & 307 & 339 & 609 & 0 \\
+\midrule
+2020 & Single adult & 224 & 243 & 405 & 444 \\
+2020 & Couple & 336 & 364 & 607 & 666 \\
+2020 & Family of 4 & 448 & 486 & 809 & 888 \\
+\midrule
+2021 & Single adult & 300 & 360 & 500 & 490 \\
+2021 & Couple & 450 & 540 & 750 & 735 \\
+2021 & Family of 4 & 600 & 720 & 1000 & 981 \\
+\midrule
+2022 & Single adult & 373 & 416 & 550 & 539 \\
+2022 & Couple & 559 & 624 & 825 & 809 \\
+2022 & Family of 4 & 745 & 832 & 1101 & 1079 \\
+\midrule
+2023 & Single adult & 488 & 528 & 680 & 772 \\
+2023 & Couple & 732 & 792 & 1020 & 1158 \\
+2023 & Family of 4 & 976 & 1056 & 1360 & 1544 \\
+\midrule
+2024 & Single adult & 560 & 600 & 752 & 900 \\
+2024 & Couple & 840 & 900 & 1128 & 1350 \\
+2024 & Family of 4 & 1120 & 1200 & 1504 & 1800 \\
+\midrule
+2025 & Single adult & 0 & 0 & 0 & 0 \\
+2025 & Couple & 0 & 0 & 0 & 0 \\
+2025 & Family of 4 & 0 & 0 & 0 & 0 \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.5em}
+\parbox{0.94\textwidth}{\footnotesize \textit{Notes:} Amounts are annual base CCR values in CAD. The couple amount equals first adult plus second adult; the family-of-four amount equals first adult plus second adult plus two child amounts. Rural supplements apply on top of these base amounts at 10\% in 2019--2023, 20\% in 2024, and 0\% in 2025. Alberta's 2020 schedule reflects the 15-month adjustment embedded in the model, and the 2025 row is the model wind-down convention with rebates set to zero.}
+\end{table}

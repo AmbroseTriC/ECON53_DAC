@@ -1,0 +1,254 @@
+% ggppa_summary_slides.tex
+% 3-slide summary: GGPPA Federal Fuel Charge — Methodology, Data, and Results
+% Compile with: pdflatex ggppa_summary_slides.tex
+
+\documentclass[10pt, aspectratio=169]{beamer}
+
+% -----------------------------------------------------------------------
+% Theme & colours
+% -----------------------------------------------------------------------
+\usetheme{metropolis}
+\usepackage{appendixnumberbeamer}
+
+% Fallback if metropolis not installed: uncomment below
+% \usetheme{Madrid}
+% \usecolortheme{default}
+
+\definecolor{CanadaRed}{HTML}{CC0000}
+\definecolor{SlateGrey}{HTML}{4A5568}
+\definecolor{LightBlue}{HTML}{EBF4FF}
+\definecolor{DarkBlue}{HTML}{1A365D}
+
+\setbeamercolor{frametitle}{bg=DarkBlue, fg=white}
+\setbeamercolor{progress bar}{fg=CanadaRed}
+\setbeamercolor{alerted text}{fg=CanadaRed}
+
+% -----------------------------------------------------------------------
+% Packages
+% -----------------------------------------------------------------------
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{colortbl}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{siunitx}
+
+\sisetup{detect-all, group-separator={,}}
+
+% -----------------------------------------------------------------------
+% Metadata
+% -----------------------------------------------------------------------
+\title{Does Canada's Federal Fuel Charge Reduce Transport Emissions?}
+\subtitle{An Empirical Assessment of the GGPPA Backstop, 2005--2023}
+\author{GGPPA Empirical Analysis \\ \small Department of Finance Canada / ECCC}
+\date{March 2026}
+
+% -----------------------------------------------------------------------
+\begin{document}
+% -----------------------------------------------------------------------
+
+\maketitle
+
+% ======================================================================
+% SLIDE 1 — DATA AND METHODOLOGY
+% ======================================================================
+\begin{frame}{Data \& Methodology}
+
+\begin{columns}[T]
+
+%% ---- Left column: Data -----------------------------------------------
+\begin{column}{0.46\textwidth}
+  \textbf{\color{DarkBlue}Data}
+  \vspace{3pt}
+
+  \begin{itemize}\setlength\itemsep{2pt}
+    \item \textbf{Outcome:} Transport GHG emissions (kt CO\textsubscript{2}eq),
+          ECCC official inventory, 1990--2023
+    \item \textbf{Treatment:} Annual-avg.\ federal gasoline charge (cents/L),
+          from CRA fuel-charge schedules
+    \item \textbf{Panel:} 10 provinces $\times$ 19 years (2005--2023), $N = 190$
+  \end{itemize}
+
+  \vspace{2pt}
+  \footnotesize
+  \begin{tabular}{lll}
+    \toprule
+    \textbf{Group} & \textbf{Provinces} & \textbf{Entry} \\
+    \midrule
+    Early-treated & ON, MB, SK, AB & 2019/20 \\
+    Late-treated  & NL, NS, PEI    & Jul 2023  \\
+    NB            & (in/out/in)    & 2019, 2023 \\
+    Never-federal & QC, BC         & own pricing \\
+    \bottomrule
+  \end{tabular}
+\end{column}
+
+%% ---- Right column: Specification ------------------------------------
+\begin{column}{0.50\textwidth}
+  \textbf{\color{DarkBlue}Empirical Specification}
+  \vspace{2pt}
+
+  \textbf{Preferred model:}
+  \[
+    \ln y_{it} = \beta \cdot \tau_{it} + \alpha_i + \gamma_t + \delta_i \cdot t + \varepsilon_{it}
+  \]
+  \vspace{-10pt}
+  \begin{itemize}\setlength\itemsep{1pt}
+    \item $\tau_{it}$: federal gasoline charge (cents/L)
+    \item $\alpha_i$: province FE;\quad $\gamma_t$: year FE
+    \item $\delta_i \cdot t$: province-specific linear trends
+    \item SE clustered by province (10 clusters)
+  \end{itemize}
+
+  \vspace{2pt}
+  \textbf{Also estimated:} continuous FE only (no trends);
+  binary-treatment FE; event-study (pre/post indicators).
+\end{column}
+
+\end{columns}
+\end{frame}
+
+
+% ======================================================================
+% SLIDE 2 — RESULTS
+% ======================================================================
+\begin{frame}{Results}
+
+\begin{columns}[T]
+
+%% ---- Left column: Main estimates ------------------------------------
+\begin{column}{0.48\textwidth}
+
+  \textbf{\color{DarkBlue}Main Estimate (Preferred Spec.)}
+  \vspace{3pt}
+
+  \colorbox{LightBlue}{%
+    \begin{minipage}{0.94\textwidth}
+      \vspace{3pt}
+      \centering
+      \small $\hat\beta = -0.0093$ \quad (SE $= 0.0046$, $p = 0.046$)\\[3pt]
+      \footnotesize $+$1 cent/L $\Rightarrow$ \textbf{$-0.92\%$} transport emissions\\
+      At 2023 rate (13.5 ¢/L): \textbf{$-11.8\%$} (95\% CI: $-22.0\%$, $-0.2\%$)\\
+      \vspace{3pt}
+    \end{minipage}
+  }
+
+  \vspace{5pt}
+  \textbf{Robustness checks}
+  \vspace{2pt}
+
+  \footnotesize
+  \begin{tabular}{lcc}
+    \toprule
+    \textbf{Specification} & $\hat\beta$ & $p$ \\
+    \midrule
+    Preferred (FE + trends)   & $-0.0093$ & $0.046$ \\
+    FE only (no trends)       & $-0.0049$ & $0.30\phantom{0}$ \\
+    Binary treatment FE       & $-0.038$  & $0.40\phantom{0}$ \\
+    Sample: 2010--2023        & $-0.0078$ & $0.11\phantom{0}$ \\
+    Drop 2020 (pandemic)      & $-0.0088$ & $0.058$ \\
+    \bottomrule
+  \end{tabular}
+\end{column}
+
+%% ---- Right column: Event study + placebo ---------------------------
+\begin{column}{0.48\textwidth}
+
+  \textbf{\color{DarkBlue}Event-Study Evidence}
+  \vspace{3pt}
+
+  \footnotesize
+  \begin{tabular}{lcc}
+    \toprule
+    \textbf{Event time} & $\hat\beta$ & 95\% CI \\
+    \midrule
+    \multicolumn{3}{l}{\textit{Transport (main outcome)}} \\
+    $\leq -4$  & $+0.054$ & $[-0.03,\;+0.14]$ \\
+    $-3$       & $+0.019$ & $[-0.04,\;+0.08]$ \\
+    $-2$       & $-0.003$ & $[-0.03,\;+0.03]$ \\
+    \rowcolor{LightBlue}
+    $0$        & $-0.008$ & $[-0.05,\;+0.03]$ \\
+    $+1$       & $-0.013$ & $[-0.08,\;+0.05]$ \\
+    $+2$       & $-0.040$ & $[-0.12,\;+0.04]$ \\
+    $\geq +3$  & $-0.068$ & $[-0.18,\;+0.04]$ \\
+    \midrule
+    \multicolumn{3}{l}{\textit{Residential (placebo)}} \\
+    $0$        & $+0.004$ & $[-0.07,\;+0.08]$ \\
+    $\geq +3$  & $+0.178$ & $[-0.15,\;+0.51]$ \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{4pt}
+  \footnotesize
+  Pre-trends ($t{=}{-4}$ to $-2$) near zero: \textbf{no pre-trend}.
+  Residential placebo insignificant throughout.
+
+\end{column}
+\end{columns}
+\end{frame}
+
+
+% ======================================================================
+% SLIDE 3 — LIMITATIONS AND CONCLUSION
+% ======================================================================
+\begin{frame}[shrink=12]{Limitations \& Conclusion}
+
+\begin{columns}[T]
+
+%% ---- Left column: Limitations ----------------------------------------
+\begin{column}{0.50\textwidth}
+  \textbf{\color{CanadaRed}Key Limitations}
+  \vspace{1pt}
+
+  \begin{enumerate}\setlength\itemsep{2pt}
+    \item \textbf{Small $N$:} 10 province clusters — cluster SE is fragile;
+          $p = 0.046$ is marginal.
+
+    \item \textbf{Imperfect controls:} QC/BC had own carbon pricing — estimand
+          is incremental federal effect, not pricing vs.\ none.
+
+    \item \textbf{Proxy outcome:} Transport GHG emissions proxy fuel sales
+          but also reflect fleet-mix and freight shifts.
+
+    \item \textbf{Spec sensitivity:} Significant only with province trends;
+          FE-only gives $p = 0.30$.
+
+    \item \textbf{Pandemic:} 2020--2021 travel restrictions confound the
+          post-treatment period.
+  \end{enumerate}
+\end{column}
+
+%% ---- Right column: Conclusion ----------------------------------------
+\begin{column}{0.46\textwidth}
+  \textbf{\color{DarkBlue}Conclusion}
+  \vspace{1pt}
+
+  \begin{itemize}\setlength\itemsep{2pt}
+    \item Federal fuel charge is associated with a \textbf{significant
+          reduction in transport emissions}
+          ($\hat\beta = -0.0093$, $p = 0.046$).
+
+    \item At the 2023 backstop rate (13.5 ¢/L): \textbf{$-11.8\%$}
+          (95\% CI: $-22.0\%$ to $-0.2\%$).
+
+    \item Pre-trends flat; residential placebo near zero:
+          \textbf{parallel-trends assumption supported}.
+
+    \item Given small-$N$ clusters and pandemic confounding,
+          \alert{evidence is suggestive, not definitive}.
+  \end{itemize}
+
+  \vspace{2pt}
+  \footnotesize
+  \textbf{Data:} ECCC GHG Inventory (1990--2023); StatCan 23-10-0066-01.
+  \textbf{Code:} \texttt{code/ggppa\_analysis.py} (reproducible).
+\end{column}
+
+\end{columns}
+\end{frame}
+
+% -----------------------------------------------------------------------
+\end{document}

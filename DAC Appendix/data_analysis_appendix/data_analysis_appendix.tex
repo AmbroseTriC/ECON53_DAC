@@ -1,0 +1,587 @@
+\documentclass[11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{array}
+\usepackage{natbib}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  urlcolor=blue,
+  citecolor=blue
+}
+
+\graphicspath{{figures/}}
+
+\title{Data Analysis Appendix:\\
+Distributional and Environmental Assessment of the GGPPA}
+\author{Ambrose W}
+\date{March 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This appendix documents the methodology, data sources, and full results for the two DAC components: (1)~a reduced-form incidence model of the GGPPA fuel charge and Canada Carbon Rebat (CCR) across the household income distribution, and (2)~a continuous-treatment difference-in-differences (DiD) estimate of the fuel charge's effect on provincial transport emissions.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+%% ═══════════════════════════════════════════════════════════════════════════
+\section{Progressivity Analysis of GGPPA and CCR}
+%% ═══════════════════════════════════════════════════════════════════════════
+
+\subsection{Data Sources}
+
+All estimations are implemented using the following publicly-available data sources:
+
+\begin{enumerate}
+  \item \textbf{Household spending by category:} Statistics Canada Table 11-10-0223 documents average annual expenditures on key categories such as gasoline, natural gas, heating oil, and total household expenditure. Expenditures are provided by province and before-tax income quintile. The survey is conducted biennially in 2019, 2021, and 2023; data for 2020, 2022 and 2024 are interpolated assuming linear trends.
+
+  \item \textbf{Retail energy prices:} Statistics Canada Table 18-10-0001 provides annual average retail prices for regular unleaded gasoline at self-service filling stations ($P^{gas}_{pt}$) and household heating fuel ($P^{oil}_{pt}$) for each province and year.
+
+  \item \textbf{Household counts:} Statistics Canada Table 36-10-0101 provides the number of households by province and income quintile ($w_{pqt}$).
+
+  \item \textbf{Fuel charge rates:} GGPPA legislation document (\href{https://laws-lois.justice.gc.ca/eng/acts/g-11.55/20250315/P1TT3xt3.html}{S.C.2018, c.12, s.186}) provides statutory rates for gasoline (\$/L), light fuel oil (\$/L), and marketable natural gas (\$/m$^3$) for each fuel-charge year from April~2019 to March~2025. 
+
+  \item \textbf{CCR/CAI schedules:} The Canada Carbon Rebate (CCR), formerly the Climate Action Incentive Program (CAIP), is documented in Department of Finance Canada backgrounders that provide annual rebate schedules by province and household composition (single adult, couple, family of four) for benefit years 2019--2024, including the rural supplement rate (10\% through 2023, 20\% in 2024).
+\end{enumerate}
+
+\subsection{Methodology}
+
+\subsubsection{Fuel Quantity Imputation}
+
+The model converts expenditures into physical quantities using annual average retail prices, implicitly assuming full pass-through of the fuel charge to retail prices---consistent with evidence on gasoline demand inelasticity \citep{Rivers2015_gasoline_demand}.
+
+\paragraph{Gasoline and heating oil.}
+\begin{align}
+  \widehat{Q}^{gas}_{pqt} &= \frac{E^{gas}_{pqt}}{P^{gas}_{pt}} \quad (\text{litres}), \\
+  \widehat{Q}^{oil}_{pqt} &= \frac{E^{oil}_{pqt}}{P^{oil}_{pt}} \quad (\text{litres}).
+\end{align}
+
+\paragraph{Natural gas (reduced form).}
+The SHS provides natural-gas expenditures but not physical quantity. A province-specific ``GJ per dollar'' factor converts spending to energy units:
+\begin{align}
+  \widehat{Q}^{ng}_{pqt} &= \phi_p \cdot E^{ng}_{pqt} \quad (\text{GJ}),
+\end{align}
+where $\phi_p$ is calibrated from Statistics Canada Table 25-10-0060-01 (residential natural gas consumption and expenditure):
+\[
+\phi_{ON}=0.072,\quad \phi_{MB}=0.139,\quad \phi_{SK}=0.088,\quad \phi_{AB}=0.086.
+\]
+The statutory natural gas rate is converted from \$/m$^3$ to \$/GJ using a constant $\lambda^{m^3/GJ}=26.853$.
+
+\subsubsection{Direct Fuel Charge Computation}
+
+Let $r^{gas}_{pt}$, $r^{oil}_{pt}$, and $r^{ng,GJ}_{pt}$ denote the statutory rates for gasoline (\$/L), light fuel oil (\$/L), and natural gas (\$/GJ). Direct fuel charge paid is:
+\begin{align}
+  T^{gas}_{pqt} &= \widehat{Q}^{gas}_{pqt} \cdot r^{gas}_{pt}, \\
+  T^{oil}_{pqt} &= \widehat{Q}^{oil}_{pqt} \cdot r^{oil}_{pt}, \\
+  T^{ng}_{pqt}  &= \widehat{Q}^{ng}_{pqt} \cdot r^{ng,GJ}_{pt}, \\
+  T^{dir}_{pqt} &= T^{gas}_{pqt} + T^{oil}_{pqt} + T^{ng}_{pqt}.
+\end{align}
+
+\subsubsection{Indirect Effects: Multiplicative Wedge}
+
+Indirect effects (price impacts on non-fuel goods and services) are modelled as a multiplicative wedge $\kappa_{pt}$ applied to the direct burden:
+\begin{align}
+  T^{gross}_{pqt} &= T^{dir}_{pqt} \cdot (1 + \kappa_{pt}).
+\end{align}
+
+Calibration proceeds in two steps. First, the household-weighted provincial average direct burden is:
+\begin{align}
+  \overline{T}^{dir}_{pt} = \frac{\sum_q w_{pqt} \, T^{dir}_{pqt}}{\sum_q w_{pqt}}.
+\end{align}
+Given an external ``average cost impact per household'' anchor $A_{pt}$ from Department of Finance Canada backgrounders, the implied wedge is:
+\begin{align}
+  \kappa_{pt} = \frac{A_{pt}}{\overline{T}^{dir}_{pt}} - 1.
+\end{align}
+The script fits a province-specific OLS line in carbon-price space using anchor years 2021, 2022, and 2024:
+\begin{align}
+  \kappa_{pt} = \alpha_p + \beta_p \, P_t,
+\end{align}
+where $P_t$ is the carbon price in \$/tCO$_2$e. Non-anchor years use the fitted value (floored at zero).
+
+\subsubsection{CCR Net Incidence}
+
+Let $R^{type}_{pt}$ denote the annual CCR schedule amount for household type $\texttt{type} \in \{\text{single adult, couple, family of four}\}$. Net cost is:
+\begin{align}
+  T^{net,type}_{pqt} = T^{gross}_{pqt} - R^{type}_{pt}.
+\end{align}
+A rural supplement is implemented as $R^{type,rural}_{pt} = R^{type}_{pt} \cdot (1 + \tau_t)$, with $\tau_t$ the rural top-up rate.
+
+\subsubsection{Effective Tax Rates and Kakwani Index}
+
+The effective tax rate for any incidence measure $X_{pqt}$ is:
+\begin{align}
+  \text{ETR}(X)_{pqt} = \frac{X_{pqt}}{E^{tot}_{pqt}}.
+\end{align}
+
+Progressivity is summarised by the Kakwani index:
+\begin{align}
+  K = C_X - G,
+\end{align}
+where $C_X$ is the concentration index of the tax burden ranked by total expenditure and $G$ is the Gini coefficient of total expenditure \citep{Goulder2019_distributional}. A negative Kakwani indicates regressivity (burden concentrated on lower-expenditure households); a positive Kakwani indicates progressivity.
+
+\subsection{Results}
+
+\subsubsection{Gross Fuel Charge: Regressive}
+
+Figure~\ref{fig:etr_gross} shows gross-cost effective tax rates by income quintile in 2024. The pattern is uniformly regressive: the lowest quintile faces gross ETRs of 0.94--1.30\% across provinces, compared with 0.52--0.99\% for the highest quintile. Kakwani indices for the gross burden range from $-0.03$ (Manitoba) to $-0.14$ (Alberta).
+
+\begin{figure}[htbp]\centering
+  \includegraphics[width=0.88\textwidth]{fig_etr_gross_2024.png}
+  \caption{Gross-cost effective tax rates in 2024 (direct fuel charge plus indirect wedge), by income quintile and province.}
+  \label{fig:etr_gross}
+\end{figure}
+
+\subsubsection{Net Incidence: Progressive After CCR}
+
+Figure~\ref{fig:etr_net} shows net ETRs for a family of four after subtracting the base CCR schedule. The lowest quintile receives a substantial net transfer in every province (net ETR from $-1.51$\% in Ontario to $-2.60$\% in Alberta). The highest quintile ranges from $-0.18$\% (Alberta) to $+0.14$\% (Manitoba and Saskatchewan)---approximately break-even.
+
+\begin{figure}[htbp]\centering
+  \includegraphics[width=0.88\textwidth]{fig_etr_net_family4_base_2024.png}
+  \caption{Net effective tax rates in 2024 for a family of four (gross cost minus base CCR), by income quintile. Negative values indicate a net transfer to households.}
+  \label{fig:etr_net}
+\end{figure}
+
+\subsubsection{Kakwani Summary}
+
+Figure~\ref{fig:kakwani} provides a compact visual summary. The left panel shows gross-cost Kakwani indices (uniformly negative, confirming regressivity). The right panel shows net-cost Kakwani indices for a single adult under the base schedule (uniformly positive, confirming progressivity). The reversal is driven entirely by the CCR rebate design, which pays a flat amount per household regardless of income.
+
+\begin{figure}[htbp]\centering
+  \includegraphics[width=\textwidth]{kakwani_heatmap_facets_combined.png}
+  \caption{Kakwani index heatmap by province, year, and incidence measure. Left: gross cost (negative = regressive). Right: net cost for a single adult, base CCR (positive = progressive).}
+  \label{fig:kakwani}
+\end{figure}
+
+\subsection{Cross-Validation}
+
+Model output is cross-validated against two external sources:
+\begin{itemize}
+  \item \textbf{Department of Finance Canada:} The calibrated household-weighted average gross cost matches published ``average cost impact per household'' figures for anchor years 2021, 2022, and 2024 by construction. Non-anchor years are checked for plausibility against the carbon price trajectory.
+  \item \textbf{Parliamentary Budget Officer (PBO):} The PBO's distributional analysis \citep{PBO2019_carbon_pricing, PBO2022_carbon_pricing} reports broadly consistent patterns---gross costs regressive, net costs progressive after rebate---though the PBO framework incorporates additional channels (output-based pricing, broader economic effects) not modelled here.
+\end{itemize}
+
+
+%% ═══════════════════════════════════════════════════════════════════════════
+\section{Transport Emissions Reduction}
+%% ═══════════════════════════════════════════════════════════════════════════
+
+\subsection{Data Sources}
+
+\begin{enumerate}
+  \item \textbf{GHG inventory:} Environment and Climate Change Canada's official greenhouse gas inventory provides annual provincial emissions (kt CO$_2$e) by economic sector and subsector, 1990--2023. The transport sector total is the primary outcome; residential building emissions serve as a placebo sector.
+
+  \item \textbf{Fuel charge rates:} CRA fuel-charge schedules are converted from fiscal-year rates to calendar-year averages. For example, a province subject to the federal charge for the full 2023 calendar year faces 13.495~cents/L on a calendar-year basis because January--March~2023 used the 2022--23 rate (11.05~cents/L) and April--December used the 2023--24 rate (14.31~cents/L). Mid-year entries are handled proportionally.
+\end{enumerate}
+
+\subsection{Identification Strategy}
+
+\subsubsection{Continuous-Treatment DiD Specification}
+
+The core specification is a continuous-treatment difference-in-differences model:
+\begin{align}
+  \ln(E_{it}) = \alpha_i + \gamma_t + \beta \, FC_{it} + \delta_i \cdot t + \varepsilon_{it},
+  \label{eq:did}
+\end{align}
+where $E_{it}$ denotes emissions for province $i$ in year $t$, $FC_{it}$ is the calendar-year average federal gasoline fuel charge (cents/L), $\alpha_i$ are province fixed effects, $\gamma_t$ are year fixed effects, and $\delta_i \cdot t$ are province-specific linear trends. Standard errors are clustered by province. Because the outcome is logged, $\beta$ is a semi-elasticity: the implied percentage effect of a tax change $\Delta$ is $100 \cdot (\exp(\beta \Delta) - 1)$.
+
+\subsubsection{Treatment Variation}
+
+Ontario, Manitoba, Saskatchewan, and New Brunswick entered the federal backstop on 1~April~2019; Alberta on 1~January~2020. New Brunswick subsequently adopted its own system in 2020, exiting the federal backstop for 2021--2022 before partial return in 2023; these transitions are reflected in the calendar-year rate variable. Newfoundland and Labrador, Nova Scotia, and Prince Edward Island entered on 1~July~2023. British Columbia and Quebec operated their own pricing systems and serve as never-federal controls. The preferred sample is 2005--2023.
+
+\subsection{Why Province-Specific Linear Trends Are Essential}
+
+Figure~\ref{fig:trends} motivates the inclusion of province-specific trends in the preferred specification.
+
+\begin{figure}[htbp]\centering
+  \includegraphics[width=\textwidth]{figure_5_province_trends_diagnostic_stata.pdf}
+  \caption{Province-level transport emission trends. Panel~(a): raw indexed emissions show heterogeneous pre-treatment trajectories across provinces (e.g., Alberta rising, Ontario flat, Manitoba declining). Panel~(b): detrended emissions reveal a post-2019 divergence between treated and control provinces that is masked in the raw data.}
+  \label{fig:trends}
+\end{figure}
+
+Panel~(a) shows that pre-treatment transport emission trajectories differ substantially across provinces. Alberta's transport emissions were trending upward, Ontario's were relatively flat, and Manitoba's were declining. A standard two-way fixed effects estimator---which assumes parallel trends conditional only on province and year effects---would conflate these heterogeneous pre-existing trajectories with the treatment effect. Without province-specific trends, the estimated coefficient becomes statistically insignificant and specification-sensitive.
+
+Panel~(b) shows that after removing province-specific linear trends, treated provinces diverge below controls starting around 2019--2020, consistent with the fuel charge reducing transport emissions. This divergence is not visible in the raw data because it is obscured by the heterogeneous pre-treatment trends.
+
+\subsection{Results}
+
+\subsubsection{Preferred Estimate}
+
+The preferred regression estimate for total transport emissions is:
+\[
+\hat{\beta} = -0.0093 \quad (\text{SE} = 0.0046, \; p = 0.046).
+\]
+Interpreted as a semi-elasticity, each additional 1~cent/L of federal fuel charge is associated with approximately 0.92\% lower provincial transport emissions. At the 2023 full-year-equivalent backstop rate of 13.495~cents/L, the implied reduction is approximately 11.8\% (95\% CI: $-22.0$\% to $-0.2$\%) relative to a zero-federal-charge counterfactual.
+
+\subsubsection{Event Study: No Pre-Trends}
+
+Figure~\ref{fig:event_study} displays the event-study specification for transport emissions. Lead coefficients (periods $\leq -2$ relative to treatment) are small and statistically indistinguishable from zero, providing no evidence of differential pre-trends. Post-treatment coefficients become progressively negative, consistent with a cumulative behavioural response to rising fuel charges over time.
+
+\begin{figure}[htbp]\centering
+  \includegraphics[width=0.92\textwidth]{figure_3_event_study_transport_stata.png}
+  \caption{Event-study coefficients for transport emissions. The omitted period is one year before first treatment ($t=-1$). Whiskers show 95\% confidence intervals. Pre-treatment leads are close to zero; post-treatment coefficients turn increasingly negative.}
+  \label{fig:event_study}
+\end{figure}
+
+\subsubsection{Placebo: Residential Emissions}
+
+Figure~\ref{fig:placebo} applies the same event-study specification to residential building emissions. The absence of any coherent post-treatment response increases confidence that the transport result reflects the fuel charge's impact on transport-related energy use rather than broad, mechanically simultaneous reductions across all sectors.
+
+\begin{figure}[htbp]\centering
+  \includegraphics[width=0.92\textwidth]{figure_4_event_study_residential_placebo_stata.png}
+  \caption{Event-study placebo: residential building emissions. No coherent post-treatment effect is apparent, supporting the interpretation that the transport result is sector-specific.}
+  \label{fig:placebo}
+\end{figure}
+
+\subsubsection{Transport Emission Index}
+
+Figure~\ref{fig:transport_index} provides descriptive context by plotting indexed transport emissions for early federal fuel-charge provinces versus the never-federal control provinces (British Columbia and Quebec), with 2018 as the base year. A relative softening in treated-province emissions is visible post-2019, though the pattern is noisy due to pandemic dynamics in 2020--2021.
+
+\begin{figure}[htbp]\centering
+  \includegraphics[width=0.92\textwidth]{figure_2_transport_index_early_vs_never_federal_stata.png}
+  \caption{Indexed transport emissions for early federal fuel-charge provinces versus never-federal controls, 2018 = 100.}
+  \label{fig:transport_index}
+\end{figure}
+
+\subsection{Robustness and Limitations}
+
+\begin{itemize}
+  \item \textbf{Specification sensitivity:} Simpler two-way fixed effects models (without province trends) yield directionally similar but statistically insignificant coefficients. The result is therefore dependent on the inclusion of province-specific trends, which is motivated by the heterogeneous pre-treatment trajectories documented in Figure~\ref{fig:trends}.
+
+  \item \textbf{Sample sensitivity:} Shorter samples (e.g., 2010--2023) weaken the estimate, partly because shorter pre-periods reduce precision and partly because identification of pre-trends is less informative with fewer observations.
+
+  \item \textbf{Small cluster count:} With only 10 provinces, cluster-robust standard errors may under- or over-reject. The $p$-value of 0.046 should therefore be interpreted with appropriate caution rather than treated as precisely calibrated.
+
+  \item \textbf{Comparison group:} British Columbia and Quebec operated their own carbon pricing systems during the sample period \citep{Yamazaki2017_jobs_carbon, Elgie2013_bc_carbon_tax}. The estimates therefore represent the \emph{incremental} effect of the federal backstop relative to provinces not under the federal consumer fuel charge, not the effect of carbon pricing versus no pricing.
+
+  \item \textbf{Outcome granularity:} Annual province-level data smooth over within-year pass-through, behavioural anticipation, and short-run stockpiling effects. Direct fuel-consumption data (e.g., from Statistics Canada Table 23-10-0066-01 at the province level) would provide a tighter link to the policy margin but were not fully available for this analysis.
+\end{itemize}
+
+%% ═══════════════════════════════════════════════════════════════════════════
+\section{Technical Documentation of the Pollution-Reduction DiD Estimation}
+%% ═══════════════════════════════════════════════════════════════════════════
+
+This section documents the estimation workflow used to produce the pollution-reduction results reported above. The empirical analysis was first implemented in the Python script \path|ggppa_analysis.py| under \path|Pollution Reduction/code/| and then rebuilt in the Stata replication package rooted at \path|ggppa_stata_replication/|. The Stata package is not a different empirical design; it is an audited command-level replication of the same workflow, with automated validation against the Python baseline outputs.
+
+\subsection{Workflow Overview}
+
+The top-level Stata entry point is \texttt{master.do}. It defines the input and output directories, creates output folders, and then runs the five numbered \texttt{.do} files in sequence. The ordering matters because later scripts consume the processed data written by earlier scripts.
+
+\begin{verbatim}
+cd "Pollution Reduction/ggppa_stata_replication"
+do master.do
+\end{verbatim}
+
+Table~\ref{tab:stata_scripts} summarises the role of each script.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Stata replication script map}
+\label{tab:stata_scripts}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.19\textwidth} >{\raggedright\arraybackslash}p{0.36\textwidth} >{\raggedright\arraybackslash}p{0.34\textwidth}}
+\toprule
+\textbf{Script} & \textbf{Purpose} & \textbf{Main outputs} \\
+\midrule
+\path|master.do| & Defines globals, creates output folders, and runs the full workflow. & Entire \path|output/| tree. \\
+\path|01_prepare_data.do| & Imports the raw CSV files, filters and reshapes the emissions data, builds the policy schedule, and merges the analysis panel. & \path|emissions_outcomes_panel|, \path|policy_schedule_province_year|, \path|analysis_panel|, national gasoline series. \\
+\path|02_main_regressions.do| & Runs the main regression families across samples and outcomes, exports coefficient tables, and writes the Stata summary log. & \path|regression_results_stata.csv|, \path|report_key_regressions_stata.csv|, regression tables. \\
+\path|03_event_study_and_figures.do| & Builds the event-study outputs, descriptive transport index, and Stata figures. & Event-study CSV/DTA files and Figures~\ref{fig:event_study}--\ref{fig:transport_index}. \\
+\path|04_validate_against_python.do| & Compares Stata outputs with the Python baseline file by file and records tolerance checks. & Validation CSVs and \path|validation_summary.txt|. \\
+\path|05_province_trends_diagnostic.do| & Fits pre-treatment province trends and produces the two-panel trend diagnostic. & Figure~\ref{fig:trends}. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Raw Inputs and Provenance}
+
+The Stata replication package bundles the same raw inputs used by the Python analysis. Three raw files matter.
+
+\begin{enumerate}
+  \item \textbf{ECCC greenhouse gas inventory:} \path|raw_data/EN_GHG_Econ_Can_Prov_Terr.csv|. The analysis uses the columns \texttt{Year}, \texttt{Region}, \texttt{Source}, \texttt{Sector}, \texttt{Sub-sector}, \texttt{Sub-sub-sector}, and \texttt{CO2eq}. These are sufficient to isolate province-year outcomes by sector and subsector and then convert them into logged emissions outcomes.
+
+  \item \textbf{Statistics Canada chart CSV:} \path|raw_data/cg250922e001-eng.csv|. This file contains the official national chart data for gross gasoline sales in Canada and is used only for descriptive context.
+
+  \item \textbf{Statistics Canada cube metadata:} \path|raw_data/cube_metadata_2310006601.csv|. This metadata file documents Table~23-10-0066-01 and was retained to verify the provenance and dimensions of the fuel-sales cube.
+\end{enumerate}
+
+The important limitation is that the full province-by-fuel Statistics Canada selected-data export could not be reliably staged in this environment. For that reason, the main causal analysis uses the ECCC province-year transport emissions panel, while the Statistics Canada gasoline series is used only descriptively at the national level.
+
+\subsection{Data Cleaning and Panel Construction}
+
+\subsubsection{Emissions Outcome Extraction}
+
+The first data-preparation task is to rebuild a clean province-year emissions panel from the ECCC raw file. Both the Python and Stata implementations apply the same logic:
+
+\begin{itemize}
+  \item restrict the raw inventory to the 10 provinces used in the policy analysis;
+  \item convert the text field \texttt{CO2eq} to a numeric variable \path|co2eq_kt|, which automatically turns nonnumeric suppression markers such as \texttt{x} into missing values;
+  \item drop rows with missing \path|co2eq_kt|;
+  \item replace missing sector descriptors with empty strings so that sector filters behave consistently;
+  \item extract seven outcome series:
+  \path|prov_total|, \path|transport_total|, \path|passenger_total|,
+  \path|cars_lt_moto|, \path|freight_total|,
+  \path|freight_trucks_rail|, and \path|residential|;
+  \item construct \path|co2eq_mt = co2eq_kt / 1000| and
+  \path|ln_co2eq = ln(co2eq_kt)|.
+\end{itemize}
+
+Representative Stata commands are:
+
+\begin{verbatim}
+import delimited using "${RAW}/EN_GHG_Econ_Can_Prov_Terr.csv", ///
+    clear stringcols(_all) varnames(1) case(lower)
+gen double co2eq_kt = real(co2eq)
+drop if missing(co2eq_kt)
+replace sector = "" if missing(sector)
+replace sub_sector = "" if missing(sub_sector)
+replace sub_sub_sector = "" if missing(sub_sub_sector)
+\end{verbatim}
+
+The resulting file is written as \path|output/processed_data/emissions_outcomes_panel.dta| and \path|output/processed_data/emissions_outcomes_panel.csv|. It is a long panel with one observation per province, year, and outcome.
+
+\subsubsection{Policy Schedule Construction}
+
+The second data-preparation task is to build a province-year treatment schedule for the federal gasoline fuel charge. The key treatment variable is \texttt{ggppa\_gas\_cpl}, the calendar-year average federal fuel charge in cents per litre. A binary version, \texttt{ggppa\_on}, equals one when the annual average charge is greater than zero.
+
+The Stata replication reconstructs the policy schedule by crossing the list of provinces with the years present in the emissions data and then assigning province-year rates according to the statutory backstop timing:
+
+\begin{itemize}
+  \item Ontario, Manitoba, and Saskatchewan are treated from 1~April~2019 onward.
+  \item Alberta is treated from 1~January~2020 onward.
+  \item New Brunswick is treated from 1~April~2019, exits on 1~April~2020, is off in 2021--2022, and partially re-enters on 1~July~2023.
+  \item Newfoundland and Labrador, Nova Scotia, and Prince Edward Island enter on 1~July~2023.
+  \item Quebec and British Columbia never face the federal consumer fuel charge during the sample.
+\end{itemize}
+
+The schedule also defines \texttt{first\_treat\_year}, \texttt{ever\_treated}, \texttt{event\_time}, and \texttt{policy\_group}. These variables are merged into the emissions panel to create the final analysis file \texttt{analysis\_panel}.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Key analysis-panel variables}
+\label{tab:analysis_variables}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.2\textwidth} >{\raggedright\arraybackslash}p{0.3\textwidth} >{\raggedright\arraybackslash}p{0.4\textwidth}}
+\toprule
+\textbf{Variable} & \textbf{Definition} & \textbf{Construction} \\
+\midrule
+\texttt{ggppa\_gas\_cpl} & Annual average federal gasoline fuel charge, cents/L. & Province-year calendar average built from statutory April--March fuel-charge rates. \\
+\texttt{ggppa\_on} & Binary treatment indicator. & Equals 1 when \texttt{ggppa\_gas\_cpl > 0}. \\
+\texttt{first\_treat\_year} & First year with positive federal charge. & Province-specific minimum year satisfying \texttt{ggppa\_on = 1}. \\
+\texttt{ever\_treated} & Indicator for provinces ever exposed to the federal charge. & Equals 1 when \texttt{first\_treat\_year} is not missing. \\
+\texttt{event\_time} & Event-study timing variable. & \texttt{year - first\_treat\_year} for ever-treated provinces. \\
+\texttt{policy\_group} & Descriptive plotting group. & Early federal, late federal, or never-federal control. \\
+\texttt{ln\_co2eq} & Logged emissions outcome. & Natural log of \texttt{co2eq\_kt}. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Treatment-Intensity Calculations}
+
+The raw statutory fuel-charge schedule is fiscal-year based, but the regression panel is annual. The replication therefore converts the statutory gasoline rates into calendar-year averages. For a province subject to the federal charge for the full calendar year $t$, the annual average rate is:
+\begin{align}
+FC_t^{cal} = \frac{3 \cdot r_{t-1,t} + 9 \cdot r_{t,t+1}}{12},
+\end{align}
+where $r_{t-1,t}$ is the January--March fiscal-year rate and $r_{t,t+1}$ is the April--December fiscal-year rate.
+
+In the scripts this appears as:
+
+\begin{verbatim}
+local rate2023 = (3*11.05 + 9*14.31)/12
+\end{verbatim}
+
+Three worked examples are central to the replication:
+
+\begin{enumerate}
+  \item \textbf{Full-year treated provinces in 2023:}
+  \[
+  \frac{3 \cdot 11.05 + 9 \cdot 14.31}{12} = 13.495 \text{ cents/L.}
+  \]
+  This is the treatment intensity used for provinces under the federal charge throughout calendar year 2023.
+
+  \item \textbf{New Brunswick in 2020:}
+  \[
+  6.63 \cdot \frac{3}{12} = 1.6575 \text{ cents/L.}
+  \]
+  New Brunswick is exposed only in January--March~2020 before exiting the federal backstop.
+
+  \item \textbf{Atlantic entries in 2023:}
+  \[
+  14.31 \cdot \frac{6}{12} = 7.155 \text{ cents/L.}
+  \]
+  Newfoundland and Labrador, Nova Scotia, and Prince Edward Island enter on 1~July~2023 and therefore receive a half-year treatment intensity in the 2023 calendar year.
+\end{enumerate}
+
+The code then computes \texttt{ggppa\_on}, the first treatment year, and event time:
+
+\begin{verbatim}
+gen byte ggppa_on = ggppa_gas_cpl > 0
+bysort province: egen first_treat_year = ///
+    min(cond(ggppa_on == 1, year, .))
+gen byte ever_treated = !missing(first_treat_year)
+gen double event_time = year - first_treat_year if ever_treated
+\end{verbatim}
+
+\subsection{Regression Specifications}
+
+The regression script \path|02_main_regressions.do| estimates three families of models for each outcome and sample. The preferred outcome is \path|transport_total|; the preferred sample is 2005--2023; and the preferred specification includes province fixed effects, year fixed effects, and province-specific linear trends.
+
+\subsubsection{Continuous Treatment with Province and Year Fixed Effects}
+
+The baseline continuous-treatment specification is:
+\begin{align}
+\ln(E_{it}) = \alpha_i + \gamma_t + \beta FC_{it} + \varepsilon_{it}.
+\end{align}
+
+Representative Stata code is:
+
+\begin{verbatim}
+regress ln_co2eq ggppa_gas_cpl i.province_fe i.year, ///
+    vce(cluster province_id)
+\end{verbatim}
+
+\subsubsection{Preferred Specification with Province-Specific Trends}
+
+The preferred model adds province-specific linear trends:
+\begin{align}
+\ln(E_{it}) = \alpha_i + \gamma_t + \beta FC_{it} + \delta_i \cdot t + \varepsilon_{it},
+\end{align}
+where the trend index is defined within each regression sample as $t = \text{year} - \min(\text{year})$. In Stata this is implemented by first computing the sample-specific trend variable and then interacting it with province fixed effects:
+
+\begin{verbatim}
+summarize year, meanonly
+gen double t = year - r(min)
+regress ln_co2eq ggppa_gas_cpl i.province_fe i.year ///
+    c.t#i.province_fe, vce(cluster province_id)
+\end{verbatim}
+
+Clustered standard errors are computed at the province level (\texttt{province\_id}), giving 10 clusters. Because the dependent variable is in logs, $\beta$ is a semi-elasticity. The implied percentage effect of a tax change $\Delta$ is $100 \cdot (\exp(\beta \Delta) - 1)$. For the preferred transport regression, the Stata and Python workflows both return $\hat{\beta} = -0.0092794$ with clustered $\text{SE} = 0.0046476$, implying an effect of about $-0.92$\% for each additional cent/L and about $-11.77$\% at the 2023 full-year-equivalent rate of 13.495~cents/L.
+
+\subsubsection{Binary-Treatment Benchmark and Sample Variants}
+
+The third regression family replaces the continuous treatment intensity with a binary treatment indicator:
+\begin{align}
+\ln(E_{it}) = \alpha_i + \gamma_t + \theta \, \mathbf{1}\{FC_{it} > 0\} + \varepsilon_{it}.
+\end{align}
+
+In Stata this is:
+
+\begin{verbatim}
+regress ln_co2eq ggppa_on i.province_fe i.year, ///
+    vce(cluster province_id)
+\end{verbatim}
+
+The script repeats the three specifications on three samples:
+\path|2005_2023|, \path|2010_2023|, and \path|2005_2023_no2020|. The first is the preferred sample because it provides the longest usable pre-period while preserving the complete treatment era through 2023.
+
+\subsection{Event Study, Placebo, and Trend Diagnostic}
+
+\subsubsection{Event-Study Construction}
+
+The Stata event-study script is a diagnostic rather than the main estimator. It keeps the 2005--2023 sample, uses the merged \texttt{analysis\_panel}, bins event time into coarse categories, and omits $t=-1$ as the reference period. The event bins are:
+\[
+\leq -4,\quad -3,\quad -2,\quad \text{omitted } -1,\quad 0,\quad 1,\quad 2,\quad \geq 3.
+\]
+
+Representative Stata code is:
+
+\begin{verbatim}
+replace event_bin = "ev_m4" if ever_treated == 1 & event_time <= -4
+replace event_bin = "ev_m3" if ever_treated == 1 & event_time == -3
+replace event_bin = "ev_m2" if ever_treated == 1 & event_time == -2
+replace event_bin = "ev_0"  if ever_treated == 1 & event_time == 0
+replace event_bin = "ev_1"  if ever_treated == 1 & event_time == 1
+replace event_bin = "ev_2"  if ever_treated == 1 & event_time == 2
+replace event_bin = "ev_p3" if ever_treated == 1 & event_time >= 3
+
+regress ln_co2eq ev_m4 ev_m3 ev_m2 ev_0 ev_1 ev_2 ev_p3 ///
+    i.province_fe i.year, vce(cluster province_id)
+\end{verbatim}
+
+This event-study regression is estimated for \path|transport_total|. The transport output is stored in \path|event_study_transport_total_stata.csv|. The same design is then applied to the placebo outcome \path|residential|, with output stored in \path|event_study_residential_placebo_stata.csv|. Figures~\ref{fig:event_study} and~\ref{fig:placebo} are drawn from these Stata outputs.
+
+\subsubsection{Province-Trend Diagnostic}
+
+The purpose of \path|05_province_trends_diagnostic.do| is to show why the preferred specification includes province-specific trends. It first estimates pre-treatment linear trends separately for each province using only pre-treatment data:
+
+\begin{verbatim}
+gen byte pretreat = 0
+replace pretreat = 1 if !missing(first_treat_year) & year < first_treat_year
+replace pretreat = 1 if  missing(first_treat_year) & year <= 2018
+
+foreach p of local provs {
+    qui reg ln_co2eq year if province_abbr == "`p'" & pretreat == 1
+    qui predict double _yhat if province_abbr == "`p'"
+}
+\end{verbatim}
+
+The script then subtracts these pre-treatment fitted trends from the raw log-emissions series and plots average detrended residuals for treated provinces versus the never-federal controls. Figure~\ref{fig:trends} in the appendix is the resulting diagnostic plot.
+
+\subsection{Validation Against Python}
+
+The Stata replication is checked against the original Python outputs by \path|04_validate_against_python.do|. The Stata script merges each Stata-generated output with its Python-baseline counterpart and computes absolute differences for coefficients, standard errors, $p$-values, confidence intervals, index values, and deterministic transformations.
+
+The compared file pairs come from the Stata \path|output/processed_data/| directory and the Python baseline directory \path|python_baseline/processed_data/|:
+\begin{itemize}
+  \item main regressions: Stata \path|regression_results_stata.csv| and Python \path|regression_results.csv|;
+  \item transport event study: \path|event_study_transport_total_stata.csv| versus its Python baseline counterpart;
+  \item residential placebo event study: \path|event_study_residential_placebo_stata.csv| versus its Python baseline counterpart;
+  \item descriptive transport index: \path|transport_index_early_vs_never_federal_stata.csv| versus its Python baseline counterpart;
+  \item national gasoline series: \path|national_gross_gasoline_sales_2004_2024.csv| in both Stata and Python outputs.
+\end{itemize}
+
+The tolerance thresholds coded in the Stata validator are:
+\begin{itemize}
+  \item $10^{-6}$ for regression coefficients and $R^2$;
+  \item $10^{-4}$ for clustered standard errors;
+  \item $10^{-2}$ for exported $p$-values;
+  \item $10^{-8}$ for deterministic descriptive transformations.
+\end{itemize}
+
+Representative validation commands are:
+
+\begin{verbatim}
+merge 1:1 sample outcome spec term using `pyreg', assert(match) nogen
+gen double absdiff_beta = abs(beta - beta_py)
+gen double absdiff_se   = abs(se - se_py)
+gen byte fail = absdiff_beta > 1e-6 | absdiff_se > 1e-4
+\end{verbatim}
+
+The stored validation summary reports PASS for all five validation blocks. For the main regressions, the maximum absolute difference in coefficients is zero, the maximum absolute difference in standard errors is 0.0000337, and the maximum absolute difference in exported $p$-values is 0.00224. The exported Stata $p$-values are intentionally computed using the normal distribution,
+\[
+2 \cdot \Phi \left(-\left| \frac{\hat{\beta}}{\widehat{\text{SE}}} \right| \right),
+\]
+so that they line up with the Python \texttt{statsmodels} export; Stata's Results window instead reports cluster-robust $t$-based $p$-values by default.
+
+\subsection{Reproduction Notes}
+
+To rerun the Stata replication from scratch, the working directory should be set to the Stata replication package root and the user should run \texttt{do master.do}. The workflow expects the raw inputs under \path|raw_data/| and writes outputs to:
+
+\begin{itemize}
+  \item \path|output/processed_data/| for cleaned panels and coefficient CSV files;
+  \item \path|output/figures/| for the Stata-generated figures;
+  \item \path|output/logs/| for script logs and the Stata analysis summary;
+  \item \path|output/validation/| for the Python-versus-Stata comparison files;
+  \item \path|output/tables/| for regression tables compiled to \LaTeX{} and PDF.
+\end{itemize}
+
+The pollution-reduction figures embedded earlier in this appendix are copies of the Stata replication figures stored in \path|Pollution Reduction/ggppa_stata_replication/output/figures/|. The substantive results therefore rest on one workflow with two implementations: the original Python analysis for model construction and an audited Stata replication for transparent command-level reproducibility.
+
+%% ═══════════════════════════════════════════════════════════════════════════
+\section*{References}
+\addcontentsline{toc}{section}{References}
+%% ═══════════════════════════════════════════════════════════════════════════
+
+\bibliographystyle{apalike}
+\bibliography{../../Bibliography_base}
+
+\end{document}

@@ -1,0 +1,367 @@
+% ============================================================
+%  ECON0053 Tax Policy Project
+%  GGPPA: Distributional, Environmental & Efficiency Analysis
+%  8-Slide Overview Deck (10 minutes)
+%
+%  Author : Ambrose W
+%  Institution : University College London (UCL)
+%  Compiler : XeLaTeX (3 passes + bibtex)
+%  TEXINPUTS=../Preambles:$TEXINPUTS
+% ============================================================
+
+\documentclass[aspectratio=169, 10pt]{beamer}
+
+% -------- Core packages --------
+\usepackage{fontspec}
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{array}
+\usepackage{hyperref}
+\usepackage{caption}
+% -------- Theme --------
+\usetheme{metropolis}
+\setbeamertemplate{frame numbering}[fraction]
+
+% -------- Global spacing reduction for content-heavy slides --------
+\setlength{\parskip}{2pt}
+\setbeamersize{text margin left=0.5em, text margin right=0.5em}
+
+% -------- Colour palette --------
+\definecolor{ucl-purple}{RGB}{82, 26, 128}
+\definecolor{ucl-blue}{RGB}{0, 91, 150}
+\definecolor{ucl-green}{RGB}{0, 155, 119}
+\definecolor{ucl-red}{RGB}{200, 30, 50}
+\definecolor{ucl-grey}{RGB}{100, 100, 100}
+\definecolor{ucl-light}{RGB}{240, 237, 245}
+
+\setbeamercolor{frametitle}{bg=ucl-purple, fg=white}
+\setbeamercolor{progress bar}{fg=ucl-green}
+\setbeamercolor{alerted text}{fg=ucl-red}
+\setbeamercolor{block title}{bg=ucl-blue!20, fg=ucl-blue!80!black}
+\setbeamercolor{block body}{bg=ucl-blue!5}
+
+% -------- Custom environments --------
+\newenvironment{keybox}[1]{%
+  \setbeamercolor{block title}{bg=ucl-purple!20, fg=ucl-purple!80!black}%
+  \setbeamercolor{block body}{bg=ucl-purple!5}%
+  \begin{block}{#1}}{%
+  \end{block}}
+
+\newenvironment{definitionbox}[1]{%
+  \setbeamercolor{block title}{bg=ucl-blue!20, fg=ucl-blue!80!black}%
+  \setbeamercolor{block body}{bg=ucl-blue!5}%
+  \begin{block}{#1}}{%
+  \end{block}}
+
+% -------- Notation shorthands --------
+\newcommand{\ETR}{\mathrm{ETR}}
+\newcommand{\Kak}{\mathcal{K}}
+\newcommand{\prov}{p}
+\newcommand{\quint}{q}
+\newcommand{\yr}{t}
+
+% (Bibliography: informal in-text citations used throughout; full refs in Bibliography_base.bib)
+
+% ============================================================
+\title[ECON0053 GGPPA]{Evaluating Canada's Greenhouse Gas\\
+   Pollution Pricing Act}
+\subtitle{Tax Incidence, Allocative Efficiency \& Environmental Effectiveness}
+\author{Melvin G, Evelyn T, Ambrose W, Edith X}
+\institute{University College London (UCL)\\ECON0053 Tax Policy}
+
+% ============================================================
+\begin{document}
+
+% -------- Title slide --------
+\begin{frame}[plain, shrink=5]
+  \titlepage
+\end{frame}
+
+% ============================================================
+%  SLIDE 1: Policy Background
+% ============================================================
+\begin{frame}[shrink=5]{GGPPA: Canada's Federal Carbon Pricing Backstop}
+  \begin{columns}[T]
+    \column{0.50\textwidth}
+      \textbf{Two instruments (2019--2025):}
+      \begin{enumerate}
+        \item \textbf{Fuel Charge} --- per-unit levy on gasoline, heating oil, natural gas in backstop provinces (ON, MB, SK, AB)
+        \item \textbf{OBPS} --- output-based pricing for emissions-intensive, trade-exposed (EITE) large industrial emitters; moderates competitiveness and carbon leakage
+      \end{enumerate}
+      \medskip
+      \textbf{Revenue recycling:}
+      \begin{itemize}
+        \item \textbf{Canada Carbon Rebate (CCR):} flat lump-sum quarterly payment per household type via the Canada Revenue Agency (CRA)
+        \item Same amount regardless of income $\Rightarrow$ inherently redistributive
+      \end{itemize}
+      \medskip
+      {\small \alert{Wind-down:} fuel charge rates set to zero from 1 April 2025 (Government of Canada, 2025)}
+    \column{0.47\textwidth}
+      \begin{definitionbox}{Carbon Price Escalation}
+        \small
+        \begin{tabular}{cc}
+          \toprule
+          Year & \$/tonne CO$_2$e \\
+          \midrule
+          2019 & 20 \\
+          2020 & 30 \\
+          2021 & 40 \\
+          2022 & 50 \\
+          2023 & 65 \\
+          2024 & 80 \\
+          2025 & 0 (wind-down) \\
+          \bottomrule
+        \end{tabular}
+      \end{definitionbox}
+      \smallskip
+      \begin{keybox}{Central Question}
+        \small Is the GGPPA an improvement to the tax system in terms of \textbf{efficiency}, \textbf{equity}, and \textbf{environmental effectiveness}?
+      \end{keybox}
+  \end{columns}
+\end{frame}
+
+% ============================================================
+%  SLIDE 2: Literature Review
+% ============================================================
+\begin{frame}[shrink=5]{What Does the Literature Say?}
+  \begin{columns}[T]
+    \column{0.50\textwidth}
+      \textbf{1.\ Distributional impact}
+      \begin{itemize}
+        \item PBO (2024): almost all backstop-province households gain net from CCR vs fuel charge; system is \textbf{progressive}
+        \item Including employment/investment income effects makes it \emph{more} progressive (Bagnoli, PBO)
+      \end{itemize}
+      \medskip
+      \textbf{2.\ Environmental effectiveness}
+      \begin{itemize}
+        \item Linden-Fraser et al.\ (2025): significant emission reductions by 2024 relative to 2021; industrial carbon pricing (large-emitter trading systems, LETS) drives much of the improvement
+        \item Coverage-adjusted cost incentive used to measure stringency
+      \end{itemize}
+    \column{0.47\textwidth}
+      \textbf{3.\ Public perception}
+      \begin{itemize}
+        \item Mildenberger et al.\ (2022): Canadians have low awareness of rebate amounts and \textbf{underestimate} CCR
+        \item Revealing actual rebate sizes to ON/SK citizens did \emph{not} increase support --- instead reduced belief that rebate covers costs
+      \end{itemize}
+      \smallskip
+      \textit{Key implication: policy repealed despite being net-progressive. Public support follows \textbf{perceived incidence}, not actual tax incidence --- motivating our empirical evaluation below.}
+  \end{columns}
+\end{frame}
+
+% ============================================================
+%  SLIDE 3: Tax Incidence Theory
+% ============================================================
+\begin{frame}[shrink=5]{Tax Incidence: Who Bears the Fuel Charge?}
+  \begin{columns}[T]
+    \column{0.52\textwidth}
+      \textbf{Theoretical framework:}
+      \begin{itemize}
+        \item Fuel charge remitted upstream by distributors, but \emph{passed through} in retail prices
+        \item Short-run gasoline demand is \textbf{highly price-inelastic} (Hughes et al., 2008)
+        \item Supply is substantially more elastic than demand (Coyle et al., 2012)
+      \end{itemize}
+      \medskip
+      \textbf{Effective incidence:}
+      \begin{align*}
+        \frac{\text{Consumer share}}{\text{Producer share}}
+        &= \frac{\varepsilon_S}{|\varepsilon_D|}
+        \;\gg\; 1
+      \end{align*}
+      With $|\varepsilon_D| \ll \varepsilon_S$, consumers bear the \textbf{bulk} of the levy.
+      \medskip
+
+      {\small \textbf{Empirical confirmation:} Ontario gasoline prices dropped rapidly after 1 April 2025 repeal $\Rightarrow$ charge had been \textbf{fully embedded} in consumer prices.}
+    \column{0.45\textwidth}
+      \begin{definitionbox}{Working Assumption}
+        \small Consumers bear $\approx$100\% of the charge. Our Data Analysis Component (DAC) evaluates distributional incidence on this basis.
+      \end{definitionbox}
+  \end{columns}
+\end{frame}
+
+% ============================================================
+%  SLIDE 4: Allocative Efficiency
+% ============================================================
+\begin{frame}[shrink=8]{Allocative Efficiency: Pigouvian Correction}
+  \begin{columns}[T]
+    \column{0.50\textwidth}
+    \column{0.47\textwidth}
+      \textbf{Pigouvian rationale:}
+      \begin{itemize}
+        \item Tax = marginal external cost $\Rightarrow$ internalises externality
+        \item Moves output from $Q_0^m$ toward social optimum $Q^P$
+        \item Eliminates deadweight loss (triangle ABC)
+      \end{itemize}
+      \smallskip
+      \textbf{GGPPA specifics:}
+      \begin{itemize}
+        \item OBPS moderates the penalty on output $\Rightarrow$ $Q^{\text{GGPPA}}$ lies between $Q_0^m$ and $Q^P$
+        \item Leaves moderate residual DWL but protects EITE competitiveness
+      \end{itemize}
+      \begin{keybox}{Dual Efficiency Rationale}
+        \small With inelastic fuel demand, taxing it more heavily minimises efficiency loss (Ramsey rule). The GGPPA therefore simultaneously \textbf{corrects the externality} and \textbf{raises revenue efficiently} --- a twin gain.
+      \end{keybox}
+  \end{columns}
+\end{frame}
+
+% ============================================================
+%  SLIDE 5: DAC -- Progressivity Results
+% ============================================================
+\begin{frame}[shrink=8]{DAC I: Distributional Incidence --- Progressivity}
+  \begin{columns}[T]
+    \column{0.50\textwidth}
+      {\small Having established the incidence channel, we now ask: how does the burden distribute across income groups?}
+      \smallskip
+
+      \textbf{Effective tax rate (ETR):} share of total expenditure paid in gross fuel charge
+      $\ETR = T^{\text{gross}}_{\prov\quint\yr}\; /\; E^{\text{tot}}_{\prov\quint\yr}$
+      \smallskip
+
+      \textbf{Kakwani index} $\Kak = C(\text{tax}) - G(\text{expenditure})$\\
+      $\Kak < 0$: regressive \quad $\Kak > 0$: progressive
+      \smallskip
+
+      \begin{block}{Incidence, 2024 (family of four; illustrative)}
+        \scriptsize
+        \setlength{\tabcolsep}{3pt}
+        \begin{tabular}{lrrrr}
+          \toprule
+          Province & Q1 gross & Q1 net & Q5 gross & Q5 net \\
+          \midrule
+          ON & \$444 & \textcolor{ucl-green}{$-$\$676} & \$1,283 & \textcolor{ucl-red}{+\$163} \\
+          AB & \$548 & \textcolor{ucl-green}{$-$\$1,252} & \$1,372 & \textcolor{ucl-green}{$-$\$428} \\
+          SK & \$515 & \textcolor{ucl-green}{$-$\$989} & \$1,751 & \textcolor{ucl-red}{+\$247} \\
+          MB & \$358 & \textcolor{ucl-green}{$-$\$842} & \$1,452 & \textcolor{ucl-red}{+\$252} \\
+          \bottomrule
+        \end{tabular}
+      \end{block}
+    \column{0.47\textwidth}
+      \begin{keybox}{Three Key Facts}
+        \small
+        \begin{enumerate}
+          \item[\textbf{F1}] \textbf{Gross burden is regressive:} lower quintiles pay a higher ETR. $\Kak \in [-0.14, -0.03]$
+          \item[\textbf{F2}] \textbf{Net burden is progressive:} lump-sum CCR reverses the verdict. $\Kak \in [+0.09, +0.70]$
+          \item[\textbf{F3}] \textbf{Bottom 80\% net ahead:} by 2024, families of four in Q1--Q4 receive more in CCR than they pay in all four provinces
+        \end{enumerate}
+      \end{keybox}
+      \smallskip
+      {\small \textcolor{ucl-green}{Green} = net transfer in (rebate $>$ charge)\\
+      \textcolor{ucl-red}{Red} = net cost out (charge $>$ rebate)\\[3pt]
+      \textit{Same CCR dollar is a larger share of lower-income budgets $\Rightarrow$ lump-sum is the key progressive instrument.}}
+  \end{columns}
+\end{frame}
+
+% ============================================================
+%  SLIDE 6: DAC -- Pollution Reduction
+% ============================================================
+\begin{frame}[shrink=8]{DAC II: Environmental Effectiveness --- Emission Reduction}
+  \begin{columns}[T]
+    \column{0.50\textwidth}
+      \textbf{Design:} Continuous-treatment difference-in-differences on ECCC provincial GHG inventory (2005--2023).
+      \medskip
+
+      \textbf{Preferred specification:}
+      \begin{align*}
+        \ln(E_{it}) &= \alpha_i + \gamma_t + \beta \cdot \text{FC}_{it} + \delta_i \cdot \tau + \varepsilon_{it}
+      \end{align*}
+      {\small $\text{FC}_{it}$ = annual avg.\ federal gasoline charge in cents per litre (cpl); $\tau$ = linear time trend; province FE, year FE, province-specific trends; clustered SEs.}
+      \medskip
+
+      \textbf{Treatment groups:}
+      \begin{itemize}
+        \item \textbf{Early:} ON, MB, SK (Apr 2019), AB (Jan 2020)
+        \item \textbf{Controls:} QC, BC (own pricing, never federal)
+      \end{itemize}
+    \column{0.47\textwidth}
+      \begin{keybox}{Main Result}
+        \small
+        $\hat{\beta} = -0.0093$ (SE = 0.0046, $p = 0.046$)\\[3pt]
+        $\Rightarrow$ each 1 cpl $\approx$ \textbf{0.92\% lower} transport emissions\\[3pt]
+        At 2023 backstop rate (13.5 cpl):\\
+        implied reduction $\approx$ \textbf{$-$11.8\%}\\
+        95\% CI: [$-$22.0\%, $-$0.2\%]
+      \end{keybox}
+      \smallskip
+      \textbf{Robustness (transport emissions):}\\[2pt]
+      {\small
+        \begin{tabular}{lrl}
+          \toprule
+          Specification & $\hat{\beta}$ & $p$ \\
+          \midrule
+          FE only & $-$0.0015 & 0.794 \\
+          \textbf{FE + trends} & $\mathbf{-0.0093}$ & \textbf{0.046} \\
+          Binary FE & $-$0.0213 & 0.618 \\
+          \midrule
+          \multicolumn{3}{l}{\textit{Placebo (residential, FE + trends):}} \\
+          & $-$0.0005 & 0.958 \\
+          \bottomrule
+        \end{tabular}
+      }
+  \end{columns}
+\end{frame}
+
+% ============================================================
+%  SLIDE 7: Evaluation & Limitations
+% ============================================================
+\begin{frame}[shrink=5]{Evaluation and Limitations}
+  \begin{columns}[T]
+    \column{0.48\textwidth}
+      \textbf{Strengths:}
+      \begin{itemize}
+        \item Net progressive: lump-sum recycling makes bottom 80\% better off
+        \item Emission reduction: suggestive evidence of $\sim$12\% transport reduction
+        \item Efficiency: corrects Pigouvian externality while raising revenue efficiently
+        \item Approximately revenue-neutral for households: $\approx$90\% of proceeds recycled as CCR
+      \end{itemize}
+      \medskip
+      \textbf{Why not all provinces?}
+      \begin{itemize}
+        \item Federal backstop only applies where provinces fail to meet the benchmark
+        \item Provincial heterogeneity in energy mix drives different incidence profiles
+      \end{itemize}
+    \column{0.48\textwidth}
+      \textbf{Limitations:}
+      \begin{itemize}
+        \item Pollution result is \textbf{specification-sensitive}: without province trends, effect is null
+        \item Only 10 provinces for clustering $\Rightarrow$ fragile inference
+        \item Progressivity model is partial equilibrium: no labour, wage, or CGE effects
+        \item Short time horizon (2019--2023); long-run effects may differ
+        \item Policy was repealed despite net benefits
+      \end{itemize}
+      \medskip
+      \textit{If the GGPPA is both progressive and emission-reducing, why was it repealed? Mildenberger et al.\ (2022) suggest \textbf{perceived incidence} dominates actual incidence --- a crucial design lesson for future carbon pricing.}
+  \end{columns}
+\end{frame}
+
+% ============================================================
+%  SLIDE 8: Conclusion
+% ============================================================
+\begin{frame}[shrink=8]{Conclusion: Is the GGPPA an Improvement?}
+  \begin{keybox}{Overall Verdict: A Net Improvement on Three Criteria}
+    \small
+    \begin{enumerate}
+      \item \textbf{Equity:} Gross burden regressive ($\Kak < 0$), but lump-sum CCR flips verdict to progressive ($\Kak > 0$). Bottom 80\% of households net ahead by 2024.
+      \item \textbf{Efficiency:} Pigouvian correction internalises the emissions externality; inelastic demand makes it revenue-efficient (Ramsey); OBPS moderates EITE competitiveness costs.
+      \item \textbf{Effectiveness:} DiD evidence suggests ${\sim}12$\% transport emission reduction at the 2023 rate --- suggestive, not definitive, due to specification sensitivity.
+    \end{enumerate}
+  \end{keybox}
+  \smallskip
+  \begin{columns}[T]
+    \column{0.55\textwidth}
+      \textbf{Balanced assessment:}
+      \begin{itemize}
+        \item Evidence supports effectiveness, but \emph{not} with certainty-grade precision
+        \item Political sustainability failed despite actual net benefits for most households
+      \end{itemize}
+    \column{0.42\textwidth}
+      \begin{keybox}{Policy Lesson}
+        A well-designed carbon tax can be progressive, efficient, and effective --- but \textbf{rebate salience} is essential for political survival.
+      \end{keybox}
+  \end{columns}
+\end{frame}
+
+\end{document}

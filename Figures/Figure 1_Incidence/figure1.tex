@@ -1,0 +1,106 @@
+\documentclass[12pt]{article}
+\usepackage[a4paper, margin=2cm, top=1.5cm, bottom=1.5cm]{geometry}
+\usepackage{tikz}
+\usepackage{amsmath}
+\usetikzlibrary{patterns, arrows.meta, calc}
+
+\begin{document}
+\pagestyle{empty}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[>=Stealth]
+
+%%────────────────────────────────────────────────────
+%% Coordinate system
+%%   Q in [0, 7],  P in [0, 7]
+%%   1 unit = 1.2 cm  =>  canvas 8.4cm x 8.4cm
+%%
+%% Supply before tax:  P =  1.0 + 0.8*Q
+%% Supply after  tax:  P =  2.8 + 0.8*Q   (tax = 1.8)
+%% Demand:             vertical at Q* = 4.5
+%%
+%% Equilibria (where curves meet demand line Q*=4.5):
+%%   P0 = 1.0 + 0.8*4.5 = 4.6
+%%   P1 = 2.8 + 0.8*4.5 = 6.4
+%%────────────────────────────────────────────────────
+
+\def\sc{1.2}   % scale: 1 unit = 1.2cm
+
+%% ── Axes ─────────────────────────────────────────
+\draw[->, thick]
+    (0,0) -- ({7.6*\sc}, 0)
+    node[right, align=left, font=\normalsize]
+        {Quantity of fuel \\ (litres)};
+
+\draw[->, thick]
+    (0,0) -- (0, {7.6*\sc})
+    node[above, align=left, font=\normalsize]
+        {Price of fuel \\ (cents per litre)};
+
+%% ── Hatched rectangle  [0, Q*] x [P0, P1] ───────
+%%   Q* = 4.5,  P0 = 4.6,  P1 = 6.4
+\fill[pattern=north west lines, pattern color=black!45]
+    (0, {4.6*\sc}) rectangle ({4.5*\sc}, {6.4*\sc});
+
+%% ── Supply before tax:  P = 1.0 + 0.8Q ──────────
+%%   Entry at Q=0.25 (P=1.2) to Q=7.0 (P=6.6)
+\draw[thick]
+    ({0.25*\sc}, {1.2*\sc}) -- ({7.0*\sc}, {6.6*\sc});
+
+%% ── Supply after tax:   P = 2.8 + 0.8Q ──────────
+%%   Entry at Q=0.0 (P=2.8) to Q=5.8 (P=7.44→clip at 7.0)
+%%   At P=7.0:  Q=(7.0-2.8)/0.8 = 5.25
+\draw[thick]
+    (0, {2.8*\sc}) -- ({5.25*\sc}, {7.0*\sc});
+
+%% ── Demand: vertical at Q* = 4.5 ─────────────────
+\draw[thick]
+    ({4.5*\sc}, 0) -- ({4.5*\sc}, {7.4*\sc});
+
+%% ── Curve labels (staggered to avoid overlap) ────
+%%   "Supply after tax"  — label at top of after-tax line
+\node[above right, font=\normalsize] at ({5.25*\sc}, {7.0*\sc})
+    {Supply after tax};
+
+%%   "Supply before tax" — label at top of before-tax line,
+%%   shifted right so it clears the after-tax label
+\node[right, font=\normalsize] at ({7.0*\sc}, {6.6*\sc})
+    {Supply before tax};
+
+%%   "Demand" — above vertical line
+\node[above, font=\normalsize] at ({4.5*\sc}, {7.4*\sc})
+    {Demand};
+
+%% ── Dashed drop lines ────────────────────────────
+\draw[dashed, thin]  (0, {6.4*\sc}) -- ({4.5*\sc}, {6.4*\sc});   % P1
+\draw[dashed, thin]  (0, {4.6*\sc}) -- ({4.5*\sc}, {4.6*\sc});   % P0
+\draw[dashed, thin]  ({4.5*\sc}, 0) -- ({4.5*\sc}, {4.6*\sc});   % Q* drop
+
+%% ── Price labels ─────────────────────────────────
+\node[left, font=\normalsize] at (0, {6.4*\sc}) {$P_1$};
+\node[left, font=\normalsize] at (0, {4.6*\sc}) {$P_0$};
+
+%% ── Q* label ─────────────────────────────────────
+\node[below, font=\normalsize] at ({4.5*\sc}, 0) {$q^*$};
+
+%% ── Tax bracket arrow ────────────────────────────
+%%   Between the two supply curves at Q = 3.4
+%%   Before tax at Q=3.4: P = 1.0+0.8*3.4 = 3.72
+%%   After  tax at Q=3.4: P = 2.8+0.8*3.4 = 5.52
+%%   Midpoint y = (3.72+5.52)/2 = 4.62  →  label near P0
+\draw[<->, thin]
+    ({3.4*\sc}, {3.72*\sc}) -- ({3.4*\sc}, {5.52*\sc})
+    node[midway, left, align=left, font=\small]
+        {fuel charge \\ per unit};
+
+%% ── Caption ──────────────────────────────────────
+
+\end{tikzpicture}
+
+\smallskip
+\noindent\textit{(Shaded area: tax incident on the buyers)}
+\label{fig:fuel-tax}
+\end{figure}
+
+\end{document}

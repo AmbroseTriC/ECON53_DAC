@@ -1,0 +1,25 @@
+Validation note
+===============
+
+The package includes 04_validate_against_python.do, which performs an automated
+comparison between Stata-generated outputs and the Python baseline included in
+python_baseline/processed_data/.
+
+Files compared automatically:
+- regression_results_stata.csv vs regression_results.csv
+- event_study_transport_total_stata.csv vs event_study_transport_total.csv
+- event_study_residential_placebo_stata.csv vs event_study_residential_placebo.csv
+- transport_index_early_vs_never_federal_stata.csv vs transport_index_early_vs_never_federal.csv
+- national_gross_gasoline_sales_2004_2024.csv vs the Python baseline version
+
+Tolerance rules used by the Stata validation script:
+- 1e-6 for coefficients, standard errors, p-values, and R-squared values
+- 1e-8 for deterministic descriptive transformations
+
+Primary consistency target:
+- coefficients and clustered standard errors
+
+Note:
+- exported p-values are computed using the normal distribution in order to align
+  with the Python statsmodels export. Stata's displayed cluster-robust p-values in
+  the Results window may differ because base Stata uses a finite-cluster t distribution.

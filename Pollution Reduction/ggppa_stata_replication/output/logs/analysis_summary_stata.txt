@@ -1,0 +1,6 @@
+Empirical summary for GGPPA analysis (Stata replication)
+====================================================
+Preferred specification: ln(transport emissions) on annual average federal gasoline charge, province FE, year FE, province-specific linear trends, sample 2005-2023.
+beta = -0.009279427, se =  0.004632246, p(normal) =  0.045153234
+Approximate effect per +1 cent/L =   -0.9237%
+Approximate effect at the 2023 full-year backstop rate (13.495 cents/L):  -11.7702% (95% CI  -21.9445 to   -0.2698).

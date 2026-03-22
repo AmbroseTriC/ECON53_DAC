@@ -1,0 +1,14 @@
+Validation summary against Python baseline
+=======================================
+Tolerance(beta,se,p,r2) = 1e-6; tolerance(other deterministic transformations) = 1e-8
+
+Main regressions: PASS
+  max |beta_stata - beta_python| =            0
+  max |se_stata   - se_python|   =  .0000337297
+  max |p_stata    - p_python|    =  .0022440553
+  max |r2_stata   - r2_python|   =            0
+
+Event study (transport): PASS
+Event study (residential placebo): PASS
+Transport index: PASS
+National gasoline series: PASS

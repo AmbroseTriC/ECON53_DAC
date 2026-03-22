@@ -1,0 +1,21 @@
+Official source notes
+===================
+
+1. ECCC provincial/sector greenhouse gas inventory raw file:
+   EN_GHG_Econ_Can_Prov_Terr.csv
+   Local copy downloaded from the Government of Canada / ECCC data service.
+
+2. Statistics Canada chart CSV:
+   cg250922e001-eng.csv
+   Local copy downloaded from the official Daily article chart linked to Table 23-10-0066-01.
+
+3. Statistics Canada cube metadata:
+   cube_metadata_2310006601.csv
+   Local copy downloaded from the official table page for Table 23-10-0066-01.
+
+Important limitation:
+The full province-by-fuel road motor vehicle sales cube is officially available from
+Statistics Canada, but the dynamic selected-data endpoint could not be staged reliably
+inside this sandbox. Accordingly, the main causal analysis uses the official ECCC
+province-level transport emissions panel, while StatCan fuel-sales data are used
+only descriptively at the national level.

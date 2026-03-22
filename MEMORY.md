@@ -70,3 +70,47 @@ When a mistake is corrected, append a `[LEARN:category]` entry below.
 [LEARN:meta] Dogfooding principles must be enforced: plan-first, spec-then-plan, quality gates, session logs → we follow our own guide.
 
 [LEARN:meta] Template development work (building infrastructure, docs) doesn't create session logs in quality_reports/ → those are for user work (slides, analysis), not meta-work. Keeps template clean for users who fork.
+
+## GGPPA Project Context
+
+[LEARN:ggppa] Scope: Part I fuel charge only (not Part II OBPS); four backstop provinces ON, MB, SK, AB; years 2019–2025. Do NOT include QC or BC (they have their own systems).
+
+[LEARN:ggppa] Analysis language: Python (not R); main model is `Quantitative/Analysis/v4/compute_ggppa_progressivity_v4.py`. Quantitative/ is a separate git repo — do NOT commit it from the parent repo.
+
+[LEARN:ggppa] Key data limitation: SHS expenditure observed only in 2019, 2021, 2023 (Statistics Canada survey years); all other years are interpolated linearly. 2024–2025 extrapolated; 2025 uses zero carbon price (policy wind-down convention).
+
+[LEARN:ggppa] Variable convention: subscripts p = province, q = quintile, t = year. ETR = (gross fuel charge − direct CCR rebate + indirect wedge burden) / total household expenditure. Kakwani index = concentration curve of tax minus Lorenz curve.
+
+[LEARN:ggppa] Indirect effects modeled via calibrated wedge κ_pt (proportion of non-fuel expenditure subject to embedded carbon costs), anchored to Finance Canada distributional estimates. This is partial equilibrium; no CGE.
+
+[LEARN:ggppa] CCR (Canada Carbon Rebate, formerly CAI) delivered as flat quarterly lump sum by province and family type via CRA. Rural supplement = 10% additional. Rebate adequacy = net burden (gross charge minus CCR) as share of household expenditure by quintile.
+
+[LEARN:ggppa] Carbon price schedule (backstop): $20/tonne 2019, +$10/year to $50 in 2022, then +$15/year to $170 in 2030. Fuel conversion factors from Environment & Climate Change Canada (e.g., gasoline: 2.289 kg CO₂/litre).
+
+[LEARN:ggppa] Key data tables: SHS = 11-10-0223-01; CPI = 18-10-0001-01; household counts = 36-10-0101-01. Always cite StatCan table numbers alongside data use.
+
+## Pollution Reduction Analysis
+
+[LEARN:ggppa-pollution] Pollution Reduction analysis uses continuous-treatment DiD on ECCC province-by-sector GHG inventory (1990-2023). Treatment = annual average federal gasoline charge (cents/litre). Preferred spec: ln(E_it) = α_i + γ_t + β·FC_it + δ_i·t + ε_it with province FE, year FE, province-specific linear trends, clustered SEs.
+
+[LEARN:ggppa-pollution] Key result: β = -0.0093 (SE = 0.0046, p = 0.046) for transport_total with province trends. At 2023 backstop rate (13.495 cpl), implied reduction ≈ -11.8% (95% CI: -22.0% to -0.2%). Without province trends, β = -0.0015 (p = 0.794) — not significant.
+
+[LEARN:ggppa-pollution] Identification: Early treated = ON/MB/SK (April 2019), AB (Jan 2020); NB treated with interruption; Atlantic late-treated (July 2023); QC/BC never-federal controls. Panel: 10 provinces × 19 years (2005-2023), N=190.
+
+[LEARN:ggppa-pollution] Placebo: Residential buildings outcome β ≈ 0 (p = 0.958) with province trends — supports transport-specific channel, not broad decarbonization trends.
+
+[LEARN:ggppa-pollution] Evidence is "suggestive rather than definitive": spec-sensitive, small province count for clustering, QC/BC have own pricing systems so comparison is incremental federal effect, not carbon pricing vs none.
+
+[LEARN:ggppa-pollution] Files: code in `Pollution Reduction/code/ggppa_analysis.py`, report in `Pollution Reduction/report/ggppa_empirical_report.pdf`, Stata replication in `Pollution Reduction/ggppa_stata_replication/`. Data from ECCC official GHG inventory + CRA fuel charge rates + StatCan Table 23-10-0066-01.
+
+## Beamer Slide Review Patterns
+
+[LEARN:beamer] `[shrink=N]` on every frame signals systemic content overflow — use spacing-first fixes (remove \medskip, use \smallskip, tighten columns) before reaching for shrink. Reserve shrink for a last resort.
+
+[LEARN:beamer] Use `definitionbox` ONLY for formal definitions (ETR, Kakwani, etc.), not for regression tables or data tables — those belong in plain `block` or bold-text tables.
+
+[LEARN:beamer] Box saturation: if >50% of slides have 2 colored boxes, demote some to plain italic/bold text. Reserve `keybox` for 3-4 most pivotal findings per deck.
+
+[LEARN:beamer] When `alertblock` appears on only one slide in a deck, replace with `keybox` for environment consistency. `alertblock` is for truly exceptional warnings, not summary points.
+
+[LEARN:ggppa] Net Kakwani ranges (all province-years, single-adult base CCR): gross = [-0.14, -0.03]; net = [+0.09, +0.70]. Ontario 2019 net = +0.10, Ontario 2020 net = +0.09 are the lowest; Manitoba 2021 = +0.697 is the highest.

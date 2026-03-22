@@ -54,3 +54,7 @@ CLAUDE.local.md
 # Output artifacts — uncomment lines below based on your preference
 # *.rds
 # output/**/*.rds
+
+# Project-local repos and scratch space
+Quantitative/
+tmp/
